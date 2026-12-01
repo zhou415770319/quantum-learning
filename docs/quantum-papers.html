@@ -42,6 +42,8 @@ background:linear-gradient(180deg,#f8fafc,#fff)}
 .tag.fin{background:#fef3c7;color:#92400e}
 .tag.nrp{background:#ccfbf1;color:#115e59}
 .tag.rmp{background:#ede9fe;color:#5b21b6}
+.tag.qsvm{background:#cffafe;color:#0e7490}
+.tag.qpca{background:#f3e8ff;color:#6b21a8}
 .seq{font-size:12px;color:var(--muted);font-weight:700}
 .paper h3{font-size:20px;color:var(--ink);margin:0 0 6px;line-height:1.4}
 .paper .zh-title{font-size:15px;color:var(--brand2);font-weight:600;margin:0 0 12px}
@@ -118,9 +120,9 @@ footer{background:#0f172a;color:#94a3b8;text-align:center;padding:26px 16px;font
 <div class="hero">
   <div class="badge">PAPERS · 权威综述逐句对照</div>
   <h1>量子计算前沿论文速读</h1>
-  <p>精选 Nature Reviews Physics、Reviews of Modern Physics 等权威期刊近期综述，以及量子计算 × 金融方向代表性论文。每篇摘要按句拆成「英文原文 / 中文译文」左右对照，可一键切换只看原文或只看译文；点击卡片上的「全文对照」可打开出版社全文与整页中文翻译入口。</p>
+  <p>精选 Nature Reviews Physics、Reviews of Modern Physics 等权威期刊近期综述，以及量子计算 × 金融、QSVM / QPCA 方向的代表性论文。每篇摘要按句拆成「英文原文 / 中文译文」左右对照，可一键切换只看原文或只看译文；点击卡片上的「全文对照」可打开出版社全文与整页中文翻译入口。</p>
   <div class="meta">
-    <span>📄 6 篇论文</span><span>🔬 4 本权威期刊</span><span>🗓 2023–2026</span><span>📖 逐句对照 + 要点解读</span>
+    <span>📄 10 篇论文</span><span>🔬 6 类权威来源</span><span>🗓 2023–2026</span><span>📖 逐句对照 + 要点解读</span>
   </div>
 </div>
 
@@ -138,10 +140,14 @@ footer{background:#0f172a;color:#94a3b8;text-align:center;padding:26px 16px;font
           <tr><td>4</td><td><a href="#p4">Quantum computing for finance</a></td><td>Nature Reviews Physics · 2023</td><td>量子金融</td></tr>
           <tr><td>5</td><td><a href="#p5">From portfolio optimization to quantum blockchain and security…</a></td><td>Financial Innovation · 2025-02</td><td>量子金融</td></tr>
           <tr><td>6</td><td><a href="#p6">Quantum Finance: Exploring the Implications…</a></td><td>Computational Economics · 2025-03</td><td>量子金融</td></tr>
+          <tr><td>7</td><td><a href="#p7">Quantum Computing Methods for Malware Detection</a></td><td>arXiv · 2025-10</td><td>QSVM</td></tr>
+          <tr><td>8</td><td><a href="#p8">Quantum Machine Learning in Healthcare: Evaluating QNN and QSVM Models</a></td><td>IJCNN 2025 · arXiv</td><td>QSVM</td></tr>
+          <tr><td>9</td><td><a href="#p9">New Quantum Algorithm for Principal Component Analysis</a></td><td>arXiv · 2025-01</td><td>QPCA</td></tr>
+          <tr><td>10</td><td><a href="#p10">Refined Quantum Algorithms for Principal Component Analysis and Solving Linear System</a></td><td>arXiv · 2025-04</td><td>QPCA</td></tr>
         </tbody>
       </table>
     </div>
-    <div class="notice">📌 <b>关于“权威”的口径：</b>本页优先选 <b>Nature Reviews Physics</b>（Nature 旗下综述期刊）与 <b>Reviews of Modern Physics</b>（APS 旗舰综述期刊）的 Review / Colloquium 类文章；金融方向另选 Springer Nature 旗下 <b>Financial Innovation</b> 与 <b>Computational Economics</b> 的系统综述。摘要为出版社官方页面逐字原文，译文由本站提供，供学习对照使用，正式引用请以原文为准。</div>
+    <div class="notice">📌 <b>关于“权威”的口径：</b>本页优先选 <b>Nature Reviews Physics</b>（Nature 旗下综述期刊）与 <b>Reviews of Modern Physics</b>（APS 旗舰综述期刊）的 Review / Colloquium 类文章；金融方向另选 Springer Nature 旗下 <b>Financial Innovation</b> 与 <b>Computational Economics</b> 的系统综述；QSVM / QPCA 方向选取 2025 年 <b>arXiv</b> 预印本与 <b>IJCNN</b> 会议论文，因这类算法的最新进展主要首发于预印本平台。摘要为出版社官方页面逐字原文，译文由本站提供，供学习对照使用，正式引用请以原文为准。</div>
   </section>
 
   <section>
@@ -398,8 +404,176 @@ footer{background:#0f172a;color:#94a3b8;text-align:center;padding:26px 16px;font
     </div>
   </section>
 
+
   <section>
-    <div class="sec-head"><div class="no">03 / READING</div><h2>怎么读这组论文</h2>
+    <div class="sec-head"><div class="no">03 / QSVM &amp; QPCA</div><h2>QSVM 与 QPCA 最新进展</h2>
+      <p>量子支持向量机（QSVM）与量子主成分分析（QPCA）是量子机器学习最经典的两个算法方向。以下 4 篇为 2025 年新作，含真实硬件实测与算法理论改进。</p></div>
+
+    <!-- P7 -->
+    <div class="paper" id="p7">
+      <div class="paper-head">
+        <div class="kicker"><span class="seq">PAPER 07</span><span class="tag qsvm">arXiv · quant-ph</span><span class="tag rev">QSVM 实战</span></div>
+        <h3>Quantum Computing Methods for Malware Detection</h3>
+        <p class="zh-title">用量子计算方法做恶意软件检测（QSVM vs 经典 SVM）</p>
+        <div class="meta-grid">
+          <div><b>作者：</b>Eliška Krátká, Aurél Gábor Gábris</div>
+          <div><b>来源：</b>arXiv:2510.06803 [quant-ph]；Springer LNCS 章节（DOI 10.1007/978-3-031-83157-7_8）</div>
+          <div><b>提交：</b>2025-10-08</div>
+          <div class="doi"><b>DOI：</b>10.48550/arXiv.2510.06803</div>
+        </div>
+        <a class="src-link" href="https://arxiv.org/abs/2510.06803" target="_blank" rel="noopener">查看 arXiv 原文 ↗</a>
+        <a class="src-link alt" href="https://doi.org/10.48550/arXiv.2510.06803" target="_blank" rel="noopener">DOI ↗</a>
+        <a class="src-link full" href="quantum-papers-full.html?id=p7" target="_blank" rel="noopener">全文对照 ↗</a>
+      </div>
+      <div class="cmp-bar"><span class="lbl">视图切换</span>
+        <button class="vbtn on" data-mode="both">对照</button>
+        <button class="vbtn" data-mode="en">仅原文</button>
+        <button class="vbtn" data-mode="cn">仅译文</button>
+        <span class="note">摘要 8 句 · 全文见「全文对照」</span></div>
+      <table class="cmp"><thead><tr><th>English（原文）</th><th>中文（译文）</th></tr></thead><tbody>
+        <tr><td class="idx">1</td><td class="en">In this paper, we explore the potential of quantum computing in enhancing malware detection through the application of Quantum Machine Learning (QML).</td><td class="cn">本文探索了通过应用量子机器学习（QML）来增强恶意软件检测的量子计算潜力。</td></tr>
+        <tr><td class="idx">2</td><td class="en">Our main objective is to investigate the performance of the Quantum Support Vector Machine (QSVM) algorithm compared to SVM.</td><td class="cn">我们的主要目标是研究量子支持向量机（QSVM）算法相较于经典 SVM 的性能表现。</td></tr>
+        <tr><td class="idx">3</td><td class="en">A publicly available dataset containing raw binaries of Portable Executable (PE) files was used for the classification.</td><td class="cn">实验使用了一个公开数据集，其中包含可移植可执行文件（PE）的原始二进制内容，用于分类任务。</td></tr>
+        <tr><td class="idx">4</td><td class="en">The QSVM algorithm, incorporating quantum kernels through different feature maps, was implemented and evaluated on a local simulator within the Qiskit SDK and IBM quantum computers.</td><td class="cn">该 QSVM 算法通过不同特征映射引入量子核，并在 Qiskit SDK 的本地模拟器与 IBM 量子计算机上实现和评估。</td></tr>
+        <tr><td class="idx">5</td><td class="en">Experimental results from simulators and quantum hardware provide insights into the behavior and performance of quantum computers, especially in handling large-scale computations for malware detection tasks.</td><td class="cn">来自模拟器与量子硬件的实验结果，让我们得以洞察量子计算机的行为与性能，尤其是在处理恶意软件检测这类大规模计算任务时的表现。</td></tr>
+        <tr><td class="idx">6</td><td class="en">The work summarizes the practical experience with using quantum hardware via the Qiskit interfaces.</td><td class="cn">本文总结了通过 Qiskit 接口使用量子硬件的实践经验。</td></tr>
+        <tr><td class="idx">7</td><td class="en">We describe in detail the critical issues encountered, as well as the fixes that had to be developed and applied to the base code of the Qiskit Machine Learning library.</td><td class="cn">我们详细描述了遇到的关键问题，以及不得不开发并应用到 Qiskit Machine Learning 库基础代码中的修复方案。</td></tr>
+        <tr><td class="idx">8</td><td class="en">These issues include missing transpilation of the circuits submitted to IBM Quantum systems and exceeding the maximum job size limit due to the submission of all the circuits in one job.</td><td class="cn">这些问题包括：提交给 IBM Quantum 系统的电路缺失转译（transpilation），以及因一次性提交全部电路而超出最大作业规模限制。</td></tr>
+      </tbody></table>
+      <div class="extra"><h4>要点速览</h4>
+        <ul class="keylines">
+          <li>QSVM 的典型流程：<span class="term"><b>数据编码 → 量子特征映射 → 计算量子核矩阵 → 经典 SVM 求解</b></span>，量子只负责核矩阵那一块。</li>
+          <li>真实跑在 IBM 量子硬件上，脉动出工程坑：电路未转译、作业太大、要改 Qiskit ML 源码——对做工程落地的人极有参考价值。</li>
+          <li>量子核 = 两个量子态内积的模平方 <span class="term"><b>K(xᵢ,xⱼ)=|⟨φ(xᵢ)|φ(xⱼ)⟩|²</b></span>，对应本站监督学习页的核方法。</li>
+        </ul>
+        <div class="term"><b>术语：</b>QSVM 量子支持向量机 · quantum kernel 量子核 · feature map 特征映射 · transpilation 电路转译</div>
+      </div>
+    </div>
+
+    <!-- P8 -->
+    <div class="paper" id="p8">
+      <div class="paper-head">
+        <div class="kicker"><span class="seq">PAPER 08</span><span class="tag qsvm">IJCNN 2025</span><span class="tag rev">QSVM 评测</span></div>
+        <h3>Quantum Machine Learning in Healthcare: Evaluating QNN and QSVM Models</h3>
+        <p class="zh-title">量子机器学习在医疗领域：QNN 与 QSVM 模型评测</p>
+        <div class="meta-grid">
+          <div><b>作者：</b>Antonio Tudisco, Deborah Volpe, Giovanna Turvani</div>
+          <div><b>会议：</b>2025 International Joint Conference on Neural Networks (IJCNN)</div>
+          <div><b>提交：</b>2025-05-27</div>
+          <div class="doi"><b>DOI：</b>10.1109/IJCNN64981.2025.11227750</div>
+        </div>
+        <a class="src-link" href="https://arxiv.org/abs/2505.20804" target="_blank" rel="noopener">查看 arXiv 原文 ↗</a>
+        <a class="src-link alt" href="https://doi.org/10.1109/IJCNN64981.2025.11227750" target="_blank" rel="noopener">DOI ↗</a>
+        <a class="src-link full" href="quantum-papers-full.html?id=p8" target="_blank" rel="noopener">全文对照 ↗</a>
+      </div>
+      <div class="cmp-bar"><span class="lbl">视图切换</span>
+        <button class="vbtn on" data-mode="both">对照</button>
+        <button class="vbtn" data-mode="en">仅原文</button>
+        <button class="vbtn" data-mode="cn">仅译文</button>
+        <span class="note">摘要 10 句 · 全文见「全文对照」</span></div>
+      <table class="cmp"><thead><tr><th>English（原文）</th><th>中文（译文）</th></tr></thead><tbody>
+        <tr><td class="idx">1</td><td class="en">Effective and accurate diagnosis of diseases such as cancer, diabetes, and heart failure is crucial for timely medical intervention and improving patient survival rates.</td><td class="cn">对癌症、糖尿病与心力衰竭等疾病的高效准确诊断，对于及时医疗干预与提高患者生存率至关重要。</td></tr>
+        <tr><td class="idx">2</td><td class="en">Machine learning has revolutionized diagnostic methods in recent years by developing classification models that detect diseases based on selected features.</td><td class="cn">近年来，机器学习通过构建基于所选特征检测疾病的分类模型，彻底革新了诊断方法。</td></tr>
+        <tr><td class="idx">3</td><td class="en">However, these classification tasks are often highly imbalanced, limiting the performance of classical models.</td><td class="cn">然而，这些分类任务往往高度不平衡，限制了经典模型的性能。</td></tr>
+        <tr><td class="idx">4</td><td class="en">Quantum models offer a promising alternative, exploiting their ability to express complex patterns by operating in a higher-dimensional computational space through superposition and entanglement.</td><td class="cn">量子模型提供了一条有前景的替代路径：它利用叠加与纠缠，在更高维的计算空间中运行，从而表达复杂模式。</td></tr>
+        <tr><td class="idx">5</td><td class="en">These unique properties make quantum models potentially more effective in addressing the challenges of imbalanced datasets.</td><td class="cn">这些独特性质使量子模型在应对不平衡数据集的挑战时可能更为有效。</td></tr>
+        <tr><td class="idx">6</td><td class="en">This work evaluates the potential of quantum classifiers in healthcare, focusing on Quantum Neural Networks (QNNs) and Quantum Support Vector Machines (QSVMs), comparing them with popular classical models.</td><td class="cn">本文评估了量子分类器在医疗健康领域的潜力，重点研究量子神经网络（QNN）与量子支持向量机（QSVM），并将它们与主流经典模型对比。</td></tr>
+        <tr><td class="idx">7</td><td class="en">The study is based on three well-known healthcare datasets -- Prostate Cancer, Heart Failure, and Diabetes.</td><td class="cn">研究基于三个知名医疗数据集——前列腺癌、心力衰竭与糖尿病。</td></tr>
+        <tr><td class="idx">8</td><td class="en">The results indicate that QSVMs outperform QNNs across all datasets due to their susceptibility to overfitting.</td><td class="cn">结果表明，由于量子神经网络更易过拟合，QSVM 在所有数据集上都优于 QNN。</td></tr>
+        <tr><td class="idx">9</td><td class="en">Furthermore, quantum models prove the ability to overcome classical models in scenarios with high dataset imbalance.</td><td class="cn">此外，量子模型被证明在数据集高度不平衡的场景下有能力超越经典模型。</td></tr>
+        <tr><td class="idx">10</td><td class="en">Although preliminary, these findings highlight the potential of quantum models in healthcare classification tasks and lead the way for further research in this domain.</td><td class="cn">尽管这些发现尚属初步，但它们凸显了量子模型在医疗分类任务中的潜力，并为该领域的进一步研究指明了方向。</td></tr>
+      </tbody></table>
+      <div class="extra"><h4>要点速览</h4>
+        <ul class="keylines">
+          <li>在同一批医疗数据集上对比 QNN / QSVM / 经典模型：<span class="term"><b>QSVM 全面优于 QNN</b></span>，原因是 QNN 更易过拟合。</li>
+          <li>量子模型的优势场景指向<span class="term"><b>类别高度不平衡</b></span>的数据——这是选型的实用判据。</li>
+          <li>与 P7 对读：一篇看"真机工程坑"，一篇看"任务选型结论"，构成 QSVM 落地的完整图景。</li>
+        </ul>
+        <div class="term"><b>术语：</b>QNN 量子神经网络 · QSVM 量子支持向量机 · imbalanced data 不平衡数据 · overfitting 过拟合</div>
+      </div>
+    </div>
+
+    <!-- P9 -->
+    <div class="paper" id="p9">
+      <div class="paper-head">
+        <div class="kicker"><span class="seq">PAPER 09</span><span class="tag qpca">arXiv · quant-ph</span><span class="tag rev">QPCA 新算法</span></div>
+        <h3>New Quantum Algorithm for Principal Component Analysis</h3>
+        <p class="zh-title">主成分分析的新量子算法</p>
+        <div class="meta-grid">
+          <div><b>作者：</b>Nhat A. Nghiem（Stony Brook University）</div>
+          <div><b>来源：</b>arXiv:2501.07891 [quant-ph]</div>
+          <div><b>提交：</b>2025-01-14</div>
+          <div class="doi"><b>DOI：</b>10.48550/arXiv.2501.07891</div>
+        </div>
+        <a class="src-link" href="https://arxiv.org/abs/2501.07891" target="_blank" rel="noopener">查看 arXiv 原文 ↗</a>
+        <a class="src-link alt" href="https://doi.org/10.48550/arXiv.2501.07891" target="_blank" rel="noopener">DOI ↗</a>
+        <a class="src-link full" href="quantum-papers-full.html?id=p9" target="_blank" rel="noopener">全文对照 ↗</a>
+      </div>
+      <div class="cmp-bar"><span class="lbl">视图切换</span>
+        <button class="vbtn on" data-mode="both">对照</button>
+        <button class="vbtn" data-mode="en">仅原文</button>
+        <button class="vbtn" data-mode="cn">仅译文</button>
+        <span class="note">摘要 6 句 · 全文见「全文对照」</span></div>
+      <table class="cmp"><thead><tr><th>English（原文）</th><th>中文（译文）</th></tr></thead><tbody>
+        <tr><td class="idx">1</td><td class="en">Quantum principal component analysis (QPCA) ignited a new development toward quantum machine learning algorithms.</td><td class="cn">量子主成分分析（QPCA）开启了量子机器学习算法发展的一个新浪潮。</td></tr>
+        <tr><td class="idx">2</td><td class="en">Initially showcasing as an active way for analyzing a quantum system using the quantum state itself, QPCA also found potential application in analyzing a large-scale dataset, represented by the so-called covariance matrix.</td><td class="cn">QPCA 最初作为一种"用量子态本身主动分析量子系统"的方法亮相，随后也被发现可用于分析以所谓协方差矩阵表示的大规模数据集。</td></tr>
+        <tr><td class="idx">3</td><td class="en">Inspired by recent advancement in quantum algorithms, we give an alternatively new quantum framework for performing principal component analysis.</td><td class="cn">受近期量子算法进展的启发，我们提出了另一种全新的主成分分析量子框架。</td></tr>
+        <tr><td class="idx">4</td><td class="en">By analyzing the performance in detail, we shall identify the regime in which our proposal performs better than the original QPCA.</td><td class="cn">通过详细分析性能，我们将确定本方案优于原始 QPCA 的适用区间（regime）。</td></tr>
+        <tr><td class="idx">5</td><td class="en">In addition, we also provide a new approach for preparing the covariance matrix, given classical dataset, on a quantum computer.</td><td class="cn">此外，我们还给出了一种在量子计算机上、针对给定经典数据集制备协方差矩阵的新方法。</td></tr>
+        <tr><td class="idx">6</td><td class="en">Thus, our work provides an efficient complementary framework for revealing features of the quantum state, while keeping the philosophy of original QPCA, as the state could play an active role in analyzing itself.</td><td class="cn">因此，我们的工作提供了一个高效的补充框架来揭示量子态特征，同时保留了原始 QPCA 的理念——量子态可以在分析自身的过程中扮演主动角色。</td></tr>
+      </tbody></table>
+      <div class="extra"><h4>要点速览</h4>
+        <ul class="keylines">
+          <li>QPCA 的经典套路（Lloyd 2014）：<span class="term"><b>密度矩阵指数化 + 量子相位估计</b></span>得到协方差矩阵的本征值/本征向量，即主成分。</li>
+          <li>本文用<span class="term"><b>量子奇异值变换（QSVT）</b></span>等新工具重构 PCA，重点是找出新法优于原始 QPCA 的具体参数区间。</li>
+          <li>同时给出从经典数据制备协方差矩阵的新路径——这是 QPCA 落地最卡脖子的环节之一。</li>
+        </ul>
+        <div class="term"><b>术语：</b>QPCA 量子主成分分析 · covariance matrix 协方差矩阵 · QSVT 量子奇异值变换 · eigenvalue 本征值</div>
+      </div>
+    </div>
+
+    <!-- P10 -->
+    <div class="paper" id="p10">
+      <div class="paper-head">
+        <div class="kicker"><span class="seq">PAPER 10</span><span class="tag qpca">arXiv · quant-ph</span><span class="tag rev">QPCA 改进</span></div>
+        <h3>Refined Quantum Algorithms for Principal Component Analysis and Solving Linear System</h3>
+        <p class="zh-title">主成分分析与线性方程组求解的改进量子算法</p>
+        <div class="meta-grid">
+          <div><b>作者：</b>Nhat A. Nghiem（Stony Brook University）</div>
+          <div><b>来源：</b>arXiv:2504.00833 [quant-ph]</div>
+          <div><b>提交：</b>2025-04-01</div>
+          <div class="doi"><b>DOI：</b>10.48550/arXiv.2504.00833</div>
+        </div>
+        <a class="src-link" href="https://arxiv.org/abs/2504.00833" target="_blank" rel="noopener">查看 arXiv 原文 ↗</a>
+        <a class="src-link alt" href="https://doi.org/10.48550/arXiv.2504.00833" target="_blank" rel="noopener">DOI ↗</a>
+        <a class="src-link full" href="quantum-papers-full.html?id=p10" target="_blank" rel="noopener">全文对照 ↗</a>
+      </div>
+      <div class="cmp-bar"><span class="lbl">视图切换</span>
+        <button class="vbtn on" data-mode="both">对照</button>
+        <button class="vbtn" data-mode="en">仅原文</button>
+        <button class="vbtn" data-mode="cn">仅译文</button>
+        <span class="note">摘要 6 句 · 全文见「全文对照」</span></div>
+      <table class="cmp"><thead><tr><th>English（原文）</th><th>中文（译文）</th></tr></thead><tbody>
+        <tr><td class="idx">1</td><td class="en">We outline refined versions of two major quantum algorithms for performing principal component analysis and solving linear equations.</td><td class="cn">我们概述了用于主成分分析与求解线性方程组的两种主要量子算法的改进版本。</td></tr>
+        <tr><td class="idx">2</td><td class="en">Our methods are exponentially faster than their classical counterparts and even previous quantum algorithms/dequantization algorithms.</td><td class="cn">我们的方法比经典对应算法、甚至比此前的量子算法／去量子化算法都快出指数级。</td></tr>
+        <tr><td class="idx">3</td><td class="en">Oracle/black-box access to classical data is not required, thus implying great capacity for near-term realization.</td><td class="cn">该方法不需要对经典数据的预言机／黑盒访问，因此具备很强的近期可实现性。</td></tr>
+        <tr><td class="idx">4</td><td class="en">Several applications and implications of these results are discussed.</td><td class="cn">文中讨论了这些结果的若干应用及其推论。</td></tr>
+        <tr><td class="idx">5</td><td class="en">First, we show that a Hamiltonian H with classically known rows/columns can be efficiently simulated, adding another model in addition to the well-known sparse access and linear combination of unitaries models.</td><td class="cn">首先，我们证明：一个行／列在经典层面已知的哈密顿量 H 可以被高效模拟，从而在著名的稀疏访问模型与酉算符线性组合模型之外，增加了一种新的模拟模型。</td></tr>
+        <tr><td class="idx">6</td><td class="en">Second, we provide a simpler proof of the known result that quantum matrix inversion cannot achieve sublinear complexity κ^(1−γ) where κ is the conditional number of the inverted matrix.</td><td class="cn">其次，我们为一个已知结论给出了更简洁的证明：量子矩阵求逆无法达到 κ^(1−γ) 的亚线性复杂度，其中 κ 是待求逆矩阵的条件数。</td></tr>
+      </tbody></table>
+      <div class="extra"><h4>要点速览</h4>
+        <ul class="keylines">
+          <li>把 QPCA 与<span class="term"><b>量子线性方程组求解</b></span>放在同一框架下改进，都主打指数级加速。</li>
+          <li>关键卖点：<span class="term"><b>不依赖 QRAM／黑盒访问</b></span>，因此比很多"理论上很快"的量子 ML 算法更接近近期硬件落地。</li>
+          <li>也给出负面结果（量子矩阵求逆复杂度下界），提醒别把"量子加速"当万能——这与本站 Grover/QPE 章节的适用条件呼应。</li>
+        </ul>
+        <div class="term"><b>术语：</b>linear system 线性方程组 · oracle 预言机 · Hamiltonian simulation 哈密顿量模拟 · condition number 条件数</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><div class="no">04 / READING</div><h2>怎么读这组论文</h2>
       <p>给零基础转岗者的一条最短路径。</p></div>
     <div class="ov">
       <table>
@@ -410,6 +584,8 @@ footer{background:#0f172a;color:#94a3b8;text-align:center;padding:26px 16px;font
           <tr><td>③ 看数字</td><td>P6  Computational Economics</td><td>拿到"样本量降到 1/4"这类可写进面试的量化结论。</td></tr>
           <tr><td>④ 补理论</td><td>P1 张量网络 / P2 贫瘠高原</td><td>理解"为什么模拟难、为什么训练难"，补足算法侧的底层认知。</td></tr>
           <tr><td>⑤ 追前沿</td><td>P3 AI 表征量子系统</td><td>看你已有的 AI 工程经验如何迁移到量子方向。</td></tr>
+          <tr><td>⑥ 学 QSVM</td><td>P7 恶意软件检测 / P8 医疗分类</td><td>先看量子核怎么落地——数据编码、核矩阵、经典 SVM 求解，以及真机实测的坑。</td></tr>
+          <tr><td>⑦ 学 QPCA</td><td>P9 新算法 / P10 改进版</td><td>从 Lloyd 2014 经典 QPCA 出发，看 QSVT 与去 oracle 的最新改进，理解适用区间。</td></tr>
         </tbody>
       </table>
     </div>
