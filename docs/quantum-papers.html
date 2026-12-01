@@ -54,6 +54,8 @@ background:var(--brand);text-decoration:none;border-radius:7px;padding:6px 14px}
 .src-link:hover{background:var(--brand2)}
 .src-link.alt{background:#fff;color:var(--brand);border:1px solid #cbd5e1;margin-left:8px}
 .src-link.alt:hover{background:#f1f5f9}
+.src-link.full{background:var(--accent)}
+.src-link.full:hover{background:#0f766e}
 
 /* 对照条 */
 .cmp-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;
@@ -116,7 +118,7 @@ footer{background:#0f172a;color:#94a3b8;text-align:center;padding:26px 16px;font
 <div class="hero">
   <div class="badge">PAPERS · 权威综述逐句对照</div>
   <h1>量子计算前沿论文速读</h1>
-  <p>精选 Nature Reviews Physics、Reviews of Modern Physics 等权威期刊近期综述，以及量子计算 × 金融方向代表性论文。每篇摘要按句拆成「英文原文 / 中文译文」左右对照，可一键切换只看原文或只看译文。</p>
+  <p>精选 Nature Reviews Physics、Reviews of Modern Physics 等权威期刊近期综述，以及量子计算 × 金融方向代表性论文。每篇摘要按句拆成「英文原文 / 中文译文」左右对照，可一键切换只看原文或只看译文；点击卡片上的「全文对照」可打开出版社全文与整页中文翻译入口。</p>
   <div class="meta">
     <span>📄 6 篇论文</span><span>🔬 4 本权威期刊</span><span>🗓 2023–2026</span><span>📖 逐句对照 + 要点解读</span>
   </div>
@@ -160,12 +162,13 @@ footer{background:#0f172a;color:#94a3b8;text-align:center;padding:26px 16px;font
         </div>
         <a class="src-link" href="https://www.nature.com/articles/s42254-025-00853-1" target="_blank" rel="noopener">查看 Nature 原文 ↗</a>
         <a class="src-link alt" href="https://doi.org/10.1038/s42254-025-00853-1" target="_blank" rel="noopener">DOI ↗</a>
+        <a class="src-link full" href="quantum-papers-full.html?id=p1" target="_blank" rel="noopener">全文对照 ↗</a>
       </div>
       <div class="cmp-bar"><span class="lbl">视图切换</span>
         <button class="vbtn on" data-mode="both">对照</button>
         <button class="vbtn" data-mode="en">仅原文</button>
         <button class="vbtn" data-mode="cn">仅译文</button>
-        <span class="note">摘要原文共 6 句 · 逐句对齐</span></div>
+        <span class="note">摘要 6 句 · 全文见「全文对照」</span></div>
       <table class="cmp"><thead><tr><th>English（原文）</th><th>中文（译文）</th></tr></thead><tbody>
         <tr><td class="idx">1</td><td class="en">Tensor networks have become a useful tool in many areas of physics, especially in quantum information science and quantum computing, where they are used to represent and manipulate quantum states and processes.</td><td class="cn">张量网络已成为物理学诸多领域的实用工具，尤其在量子信息科学与量子计算中，被用来表示和操控量子态与量子过程。</td></tr>
         <tr><td class="idx">2</td><td class="en">The original use of tensor networks is the simulation of quantum systems, where tensor networks provide compressed representations of the structured systems.</td><td class="cn">张量网络最初用于模拟量子系统，为具有结构特征的系统提供紧凑的压缩表示。</td></tr>
@@ -198,12 +201,13 @@ footer{background:#0f172a;color:#94a3b8;text-align:center;padding:26px 16px;font
         </div>
         <a class="src-link" href="https://www.nature.com/articles/s42254-025-00813-9" target="_blank" rel="noopener">查看 Nature 原文 ↗</a>
         <a class="src-link alt" href="https://doi.org/10.1038/s42254-025-00813-9" target="_blank" rel="noopener">DOI ↗</a>
+        <a class="src-link full" href="quantum-papers-full.html?id=p2" target="_blank" rel="noopener">全文对照 ↗</a>
       </div>
       <div class="cmp-bar"><span class="lbl">视图切换</span>
         <button class="vbtn on" data-mode="both">对照</button>
         <button class="vbtn" data-mode="en">仅原文</button>
         <button class="vbtn" data-mode="cn">仅译文</button>
-        <span class="note">摘要原文共 7 句 · 逐句对齐</span></div>
+        <span class="note">摘要 7 句 · 全文见「全文对照」</span></div>
       <table class="cmp"><thead><tr><th>English（原文）</th><th>中文（译文）</th></tr></thead><tbody>
         <tr><td class="idx">1</td><td class="en">Variational quantum computing offers a flexible computational approach with a broad range of applications.</td><td class="cn">变分量子计算提供了一种灵活的计算方法，应用范围十分广泛。</td></tr>
         <tr><td class="idx">2</td><td class="en">However, a key obstacle to realizing their potential is the barren plateau (BP) phenomenon.</td><td class="cn">然而，阻碍其潜力兑现的一个关键障碍，是"贫瘠高原"（barren plateau, BP）现象。</td></tr>
@@ -237,12 +241,13 @@ footer{background:#0f172a;color:#94a3b8;text-align:center;padding:26px 16px;font
         </div>
         <a class="src-link" href="https://www.nature.com/articles/s42254-026-00962-5" target="_blank" rel="noopener">查看 Nature 原文 ↗</a>
         <a class="src-link alt" href="https://doi.org/10.1038/s42254-026-00962-5" target="_blank" rel="noopener">DOI ↗</a>
+        <a class="src-link full" href="quantum-papers-full.html?id=p3" target="_blank" rel="noopener">全文对照 ↗</a>
       </div>
       <div class="cmp-bar"><span class="lbl">视图切换</span>
         <button class="vbtn on" data-mode="both">对照</button>
         <button class="vbtn" data-mode="en">仅原文</button>
         <button class="vbtn" data-mode="cn">仅译文</button>
-        <span class="note">摘要原文共 7 句 · 逐句对齐</span></div>
+        <span class="note">摘要 7 句 · 全文见「全文对照」</span></div>
       <table class="cmp"><thead><tr><th>English（原文）</th><th>中文（译文）</th></tr></thead><tbody>
         <tr><td class="idx">1</td><td class="en">Efficient characterization of large-scale quantum systems, especially those produced by quantum analog simulators and megaquop quantum computers, poses a central challenge in quantum science due to the exponential scaling of the Hilbert space with respect to system size.</td><td class="cn">由于希尔伯特空间随系统规模呈指数级膨胀，高效刻画大规模量子系统——尤其是量子模拟器和"兆量子门"（megaquop）量子计算机所产生的系统——构成了量子科学的一项核心挑战。</td></tr>
         <tr><td class="idx">2</td><td class="en">Recent advances in artificial intelligence (AI), with its aptitude for high-dimensional pattern recognition and function approximation, have emerged as a powerful tool to address this challenge.</td><td class="cn">人工智能（AI）近期的进展，凭借其在高维模式识别与函数逼近方面的专长，已成为应对这一挑战的有力工具。</td></tr>
@@ -281,12 +286,13 @@ footer{background:#0f172a;color:#94a3b8;text-align:center;padding:26px 16px;font
         </div>
         <a class="src-link" href="https://www.nature.com/articles/s42254-023-00603-1" target="_blank" rel="noopener">查看 Nature 原文 ↗</a>
         <a class="src-link alt" href="https://doi.org/10.1038/s42254-023-00603-1" target="_blank" rel="noopener">DOI ↗</a>
+        <a class="src-link full" href="quantum-papers-full.html?id=p4" target="_blank" rel="noopener">全文对照 ↗</a>
       </div>
       <div class="cmp-bar"><span class="lbl">视图切换</span>
         <button class="vbtn on" data-mode="both">对照</button>
         <button class="vbtn" data-mode="en">仅原文</button>
         <button class="vbtn" data-mode="cn">仅译文</button>
-        <span class="note">摘要原文共 4 句 · 逐句对齐</span></div>
+        <span class="note">摘要 4 句 · 全文见「全文对照」</span></div>
       <table class="cmp"><thead><tr><th>English（原文）</th><th>中文（译文）</th></tr></thead><tbody>
         <tr><td class="idx">1</td><td class="en">Quantum computers are expected to surpass the computational capabilities of classical computers and have a transformative impact on numerous industry sectors.</td><td class="cn">量子计算机有望超越经典计算机的计算能力，并对众多行业产生变革性影响。</td></tr>
         <tr><td class="idx">2</td><td class="en">We present a comprehensive summary of the state of the art of quantum computing for financial applications, with particular emphasis on stochastic modelling, optimization and machine learning.</td><td class="cn">我们全面梳理了量子计算在金融应用中的最新进展，重点聚焦随机建模、优化与机器学习三大方向。</td></tr>
@@ -317,12 +323,13 @@ footer{background:#0f172a;color:#94a3b8;text-align:center;padding:26px 16px;font
         </div>
         <a class="src-link" href="https://link.springer.com/article/10.1186/s40854-025-00751-6" target="_blank" rel="noopener">查看 Springer 原文 ↗</a>
         <a class="src-link alt" href="https://doi.org/10.1186/s40854-025-00751-6" target="_blank" rel="noopener">DOI ↗</a>
+        <a class="src-link full" href="quantum-papers-full.html?id=p5" target="_blank" rel="noopener">全文对照 ↗</a>
       </div>
       <div class="cmp-bar"><span class="lbl">视图切换</span>
         <button class="vbtn on" data-mode="both">对照</button>
         <button class="vbtn" data-mode="en">仅原文</button>
         <button class="vbtn" data-mode="cn">仅译文</button>
-        <span class="note">摘要原文共 11 句 · 逐句对齐</span></div>
+        <span class="note">摘要 11 句 · 全文见「全文对照」</span></div>
       <table class="cmp"><thead><tr><th>English（原文）</th><th>中文（译文）</th></tr></thead><tbody>
         <tr><td class="idx">1</td><td class="en">The rapid advancement of quantum computing has sparked a considerable increase in research attention to quantum technologies.</td><td class="cn">量子计算的快速进展，引发了学界对量子技术的大量研究关注。</td></tr>
         <tr><td class="idx">2</td><td class="en">These advances span fundamental theoretical inquiries into quantum information and the exploration of diverse applications arising from this evolving quantum computing paradigm.</td><td class="cn">这些进展既涵盖对量子信息的基础理论探究，也涵盖对这一不断演进的量子计算范式所衍生出的多样应用的探索。</td></tr>
@@ -360,12 +367,13 @@ footer{background:#0f172a;color:#94a3b8;text-align:center;padding:26px 16px;font
         </div>
         <a class="src-link" href="https://link.springer.com/article/10.1007/s10614-025-10894-4" target="_blank" rel="noopener">查看 Springer 原文 ↗</a>
         <a class="src-link alt" href="https://doi.org/10.1007/s10614-025-10894-4" target="_blank" rel="noopener">DOI ↗</a>
+        <a class="src-link full" href="quantum-papers-full.html?id=p6" target="_blank" rel="noopener">全文对照 ↗</a>
       </div>
       <div class="cmp-bar"><span class="lbl">视图切换</span>
         <button class="vbtn on" data-mode="both">对照</button>
         <button class="vbtn" data-mode="en">仅原文</button>
         <button class="vbtn" data-mode="cn">仅译文</button>
-        <span class="note">摘要原文共 11 句 · 逐句对齐</span></div>
+        <span class="note">摘要 11 句 · 全文见「全文对照」</span></div>
       <table class="cmp"><thead><tr><th>English（原文）</th><th>中文（译文）</th></tr></thead><tbody>
         <tr><td class="idx">1</td><td class="en">Quantum computing is revolutionizing computational methods in finance by enhancing efficiency and accuracy in financial modeling and risk management.</td><td class="cn">量子计算正通过提升金融建模与风险管理的效率和准确性，革新金融领域的计算方法。</td></tr>
         <tr><td class="idx">2</td><td class="en">This review explores the impact of quantum computing in finance, focusing on derivative pricing, risk management, and portfolio optimization.</td><td class="cn">本综述探讨量子计算在金融中的影响，重点关注衍生品定价、风险管理与投资组合优化。</td></tr>
