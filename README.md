@@ -15,6 +15,7 @@
 | 📽️ 课件 | `assets/ppt/` | 面试串讲 PPT（动画版 16 页 / 纯净版 15 页） |
 | ☁️ 量子云平台 | `docs/quantum-clouds.html` | 国内 8+ 平台功能调研、对比矩阵、官网截图（2026-11 调研） |
 | 🧪 在线模拟器 | `docs/quantum-simulator.html` | 纯前端态矢模拟：搭电路 / 振幅 / 概率 / Bloch 球 / shots / QASM 导出 |
+| 📄 前沿论文对照 | `docs/quantum-papers.html` | 6 篇权威论文（Nature Reviews Physics 综述 ×3 + 量子金融 ×3）摘要逐句英中对照，DOI 原文入口 |
 | 📄 Markdown 原文 | `docs/*.md` | 全部资料的源文件，可下载 |
 
 ## 本地预览
@@ -59,7 +60,8 @@ git push -u origin main
 │   └── screenshots/      # 4 张量子云平台官网实拍截图
 ├── docs/                 # 渲染好的文档页 + Markdown 原文
 │   ├── quantum-clouds.html   # 国内量子云平台专题页
-│   └── quantum-simulator.html # 纯前端在线量子电路模拟器
+│   ├── quantum-simulator.html # 纯前端在线量子电路模拟器
+│   └── quantum-papers.html   # 前沿论文原文/译文逐句对照页
 ```
 
 ## 重新构建文档页

@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>量子计算前沿论文 · 原文对照 | 量子计算学习站</title>
+<style>
+:root{--ink:#0f172a;--body:#334155;--muted:#64748b;--line:#e2e8f0;--bg:#f8fafc;
+--card:#fff;--brand:#1e3a8a;--brand2:#2563eb;--accent:#0d9488;--amber:#d97706;}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI","Microsoft YaHei",system-ui,sans-serif;
+color:var(--body);background:var(--bg);line-height:1.7;font-size:15px}
+.topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);
+backdrop-filter:blur(10px);border-bottom:1px solid var(--line);height:56px;
+display:flex;align-items:center;gap:18px;padding:0 32px}
+.topbar a{color:var(--brand);text-decoration:none;font-weight:700}
+.topbar .back{color:var(--accent);font-weight:500;font-size:14px;margin-left:auto}
+.hero{background:linear-gradient(130deg,#0f172a 0%,#1e3a8a 55%,#0d9488 125%);
+color:#fff;padding:54px 32px 60px;position:relative;overflow:hidden}
+.hero>*{position:relative;max-width:1100px;margin:0 auto}
+.hero .badge{display:inline-block;font-size:12.5px;letter-spacing:2px;color:#99f6e4;
+border:1px solid rgba(153,246,228,.4);border-radius:999px;padding:3px 14px;margin-bottom:14px}
+.hero h1{font-size:32px;margin:0 0 10px}
+.hero p{color:#cbd5e1;margin:0;max-width:820px}
+.hero .meta{margin-top:16px;font-size:13px;color:#93c5fd;display:flex;gap:18px;flex-wrap:wrap}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+section{padding:46px 0 8px}
+.sec-head{margin-bottom:20px}
+.sec-head .no{font-size:12.5px;font-weight:700;letter-spacing:3px;color:var(--accent)}
+.sec-head h2{font-size:25px;color:var(--ink);margin:6px 0}
+.sec-head p{color:var(--muted);margin:0;font-size:14px}
+
+/* 摘要卡片 */
+.paper{background:var(--card);border:1px solid var(--line);border-radius:14px;
+padding:0;box-shadow:0 2px 8px rgba(15,23,42,.05);margin-bottom:26px;overflow:hidden}
+.paper-head{padding:22px 24px 18px;border-bottom:1px solid var(--line);
+background:linear-gradient(180deg,#f8fafc,#fff)}
+.paper-head .kicker{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.tag{font-size:11.5px;font-weight:700;border-radius:5px;padding:2px 9px;letter-spacing:.5px}
+.tag.rev{background:#e0f2fe;color:#075985}
+.tag.fin{background:#fef3c7;color:#92400e}
+.tag.nrp{background:#ccfbf1;color:#115e59}
+.tag.rmp{background:#ede9fe;color:#5b21b6}
+.seq{font-size:12px;color:var(--muted);font-weight:700}
+.paper h3{font-size:20px;color:var(--ink);margin:0 0 6px;line-height:1.4}
+.paper .zh-title{font-size:15px;color:var(--brand2);font-weight:600;margin:0 0 12px}
+.meta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px 24px;
+font-size:13px;color:var(--muted)}
+.meta-grid b{color:var(--body);font-weight:600}
+.meta-grid .doi{font-family:Consolas,monospace;font-size:12.5px}
+.src-link{display:inline-block;margin-top:12px;font-size:13px;font-weight:700;color:#fff;
+background:var(--brand);text-decoration:none;border-radius:7px;padding:6px 14px}
+.src-link:hover{background:var(--brand2)}
+.src-link.alt{background:#fff;color:var(--brand);border:1px solid #cbd5e1;margin-left:8px}
+.src-link.alt:hover{background:#f1f5f9}
+
+/* 对照条 */
+.cmp-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+padding:14px 24px;background:#f1f5f9;border-bottom:1px solid var(--line)}
+.cmp-bar .lbl{font-size:12.5px;color:var(--muted);margin-right:4px}
+.vbtn{border:1px solid #cbd5e1;background:#fff;border-radius:7px;padding:5px 12px;
+font-size:12.5px;color:var(--body);cursor:pointer}
+.vbtn.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+.cmp-bar .note{margin-left:auto;font-size:12px;color:var(--muted)}
+
+/* 逐句对照表 */
+.cmp{width:100%;border-collapse:collapse;table-layout:fixed}
+.cmp th{font-size:12.5px;letter-spacing:1px;text-align:left;padding:11px 24px;
+background:#eef2ff;color:var(--brand);border-bottom:1px solid var(--line)}
+.cmp th:nth-child(2){background:#ecfdf5;color:#115e59}
+.cmp td{padding:13px 24px;border-bottom:1px solid #f1f5f9;vertical-align:top;font-size:14px}
+.cmp tr:nth-child(even) td{background:#fcfdff}
+.cmp td.en{color:#1e293b}
+.cmp td.cn{color:#334155}
+.cmp td.idx{width:44px;text-align:center;color:#94a3b8;font-family:Consolas,monospace;font-size:12px}
+.cmp tr:last-child td{border-bottom:0}
+body.en-only .cmp td.cn,body.en-only .cmp th:nth-child(2){display:none}
+body.cn-only .cmp td.en,body.cn-only .cmp th:nth-child(1){display:none}
+body.en-only .cmp td.idx,body.cn-only .cmp td.idx{width:44px}
+
+/* 要点与术语 */
+.extra{padding:18px 24px 22px;border-top:1px solid var(--line);background:#fcfdff}
+.extra h4{font-size:14px;color:var(--ink);margin:0 0 10px}
+.keylines{margin:0;padding-left:20px;font-size:13.5px}
+.keylines li{margin-bottom:5px}
+.term{margin-top:14px;font-size:13px;color:var(--muted)}
+.term b{color:var(--accent)}
+
+/* 总览表 */
+.ov{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.ov table{width:100%;border-collapse:collapse;font-size:13.5px}
+.ov th{background:var(--brand);color:#fff;text-align:left;padding:11px 16px;font-size:12.5px;letter-spacing:.5px}
+.ov td{padding:11px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+.ov tr:last-child td{border-bottom:0}
+.ov a{color:var(--brand2);text-decoration:none}
+.ov a:hover{text-decoration:underline}
+.notice{background:#fffbeb;border:1px solid #fcd34d;border-left:4px solid var(--amber);
+border-radius:10px;padding:14px 18px;font-size:13.5px;color:#78350f;margin-top:18px}
+footer{background:#0f172a;color:#94a3b8;text-align:center;padding:26px 16px;font-size:13px;margin-top:40px}
+@media(max-width:820px){
+  .topbar{padding:0 16px;gap:10px}.hero{padding:44px 18px}
+  .wrap{padding:0 14px}.cmp th,.cmp td{padding:10px 12px;font-size:13px}
+  .cmp-bar{padding:12px 14px}.paper-head{padding:18px 16px}
+  .hero h1{font-size:26px}.ov{overflow-x:auto}
+}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <a href="../index.html">量子计算学习站</a>
+  <span style="color:var(--muted);font-weight:400">/ 前沿论文对照</span>
+  <a class="back" href="../index.html">← 返回首页</a>
+</div>
+
+<div class="hero">
+  <div class="badge">PAPERS · 权威综述逐句对照</div>
+  <h1>量子计算前沿论文速读</h1>
+  <p>精选 Nature Reviews Physics、Reviews of Modern Physics 等权威期刊近期综述，以及量子计算 × 金融方向代表性论文。每篇摘要按句拆成「英文原文 / 中文译文」左右对照，可一键切换只看原文或只看译文。</p>
+  <div class="meta">
+    <span>📄 6 篇论文</span><span>🔬 4 本权威期刊</span><span>🗓 2023–2026</span><span>📖 逐句对照 + 要点解读</span>
+  </div>
+</div>
+
+<div class="wrap">
+  <section>
+    <div class="sec-head"><div class="no">00 / OVERVIEW</div><h2>论文总览</h2>
+      <p>点击标题跳转到对应对照表。所有链接均指向 DOI 官方页面或出版社原文页。</p></div>
+    <div class="ov">
+      <table>
+        <thead><tr><th style="width:32px">#</th><th>论文</th><th>期刊 / 时间</th><th>方向</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td><a href="#p1">Tensor networks for quantum computing</a></td><td>Nature Reviews Physics · 2025-07</td><td>综述</td></tr>
+          <tr><td>2</td><td><a href="#p2">Barren plateaus in variational quantum computing</a></td><td>Nature Reviews Physics · 2025-03</td><td>综述</td></tr>
+          <tr><td>3</td><td><a href="#p3">Artificial intelligence for representing and characterizing quantum systems</a></td><td>Nature Reviews Physics · 2026</td><td>综述</td></tr>
+          <tr><td>4</td><td><a href="#p4">Quantum computing for finance</a></td><td>Nature Reviews Physics · 2023</td><td>量子金融</td></tr>
+          <tr><td>5</td><td><a href="#p5">From portfolio optimization to quantum blockchain and security…</a></td><td>Financial Innovation · 2025-02</td><td>量子金融</td></tr>
+          <tr><td>6</td><td><a href="#p6">Quantum Finance: Exploring the Implications…</a></td><td>Computational Economics · 2025-03</td><td>量子金融</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="notice">📌 <b>关于“权威”的口径：</b>本页优先选 <b>Nature Reviews Physics</b>（Nature 旗下综述期刊）与 <b>Reviews of Modern Physics</b>（APS 旗舰综述期刊）的 Review / Colloquium 类文章；金融方向另选 Springer Nature 旗下 <b>Financial Innovation</b> 与 <b>Computational Economics</b> 的系统综述。摘要为出版社官方页面逐字原文，译文由本站提供，供学习对照使用，正式引用请以原文为准。</div>
+  </section>
+
+  <section>
+    <div class="sec-head"><div class="no">01 / REVIEWS</div><h2>量子计算权威综述</h2>
+      <p>三篇均为 Nature Reviews Physics 的综述文章，覆盖张量网络、变分算法训练瓶颈、AI 表征量子系统三个前沿方向。</p></div>
+
+    <!-- P1 -->
+    <div class="paper" id="p1">
+      <div class="paper-head">
+        <div class="kicker"><span class="seq">PAPER 01</span><span class="tag nrp">Nature Reviews Physics</span><span class="tag rev">Technical Review</span></div>
+        <h3>Tensor networks for quantum computing</h3>
+        <p class="zh-title">量子计算中的张量网络</p>
+        <div class="meta-grid">
+          <div><b>作者：</b>A. Berezutskii, M. Liu, A. Acharya 等 30+ 人（JPMorganChase / NVIDIA / Google Quantum AI / NASA Ames / Quantinuum 等）</div>
+          <div><b>卷期：</b>Nat. Rev. Phys. 7, 581–593 (2025)</div>
+          <div><b>在线发表：</b>2025-07-30</div>
+          <div class="doi"><b>DOI：</b>10.1038/s42254-025-00853-1</div>
+        </div>
+        <a class="src-link" href="https://www.nature.com/articles/s42254-025-00853-1" target="_blank" rel="noopener">查看 Nature 原文 ↗</a>
+        <a class="src-link alt" href="https://doi.org/10.1038/s42254-025-00853-1" target="_blank" rel="noopener">DOI ↗</a>
+      </div>
+      <div class="cmp-bar"><span class="lbl">视图切换</span>
+        <button class="vbtn on" data-mode="both">对照</button>
+        <button class="vbtn" data-mode="en">仅原文</button>
+        <button class="vbtn" data-mode="cn">仅译文</button>
+        <span class="note">摘要原文共 6 句 · 逐句对齐</span></div>
+      <table class="cmp"><thead><tr><th>English（原文）</th><th>中文（译文）</th></tr></thead><tbody>
+        <tr><td class="idx">1</td><td class="en">Tensor networks have become a useful tool in many areas of physics, especially in quantum information science and quantum computing, where they are used to represent and manipulate quantum states and processes.</td><td class="cn">张量网络已成为物理学诸多领域的实用工具，尤其在量子信息科学与量子计算中，被用来表示和操控量子态与量子过程。</td></tr>
+        <tr><td class="idx">2</td><td class="en">The original use of tensor networks is the simulation of quantum systems, where tensor networks provide compressed representations of the structured systems.</td><td class="cn">张量网络最初用于模拟量子系统，为具有结构特征的系统提供紧凑的压缩表示。</td></tr>
+        <tr><td class="idx">3</td><td class="en">As research into quantum computing and tensor networks progresses, a plethora of new applications are becoming increasingly relevant.</td><td class="cn">随着量子计算与张量网络研究的推进，大量新应用正变得愈发重要。</td></tr>
+        <tr><td class="idx">4</td><td class="en">This Technical Review discusses the diverse applications of tensor networks to demonstrate that they are an important instrument for quantum computing.</td><td class="cn">本篇技术综述讨论了张量网络的多样应用，以证明它们是量子计算的重要工具。</td></tr>
+        <tr><td class="idx">5</td><td class="en">Specifically, we summarize the application of tensor networks in various domains of quantum computing, including simulation of quantum computation, quantum circuit synthesis, quantum error correction and mitigation, and quantum machine learning.</td><td class="cn">具体而言，我们总结了张量网络在量子计算各领域的应用，包括量子计算模拟、量子电路综合、量子纠错与误差缓解，以及量子机器学习。</td></tr>
+        <tr><td class="idx">6</td><td class="en">Finally, we provide an outlook on the opportunities that tensor-network techniques provide and the challenges they may face in the future.</td><td class="cn">最后，我们展望了张量网络技术带来的机遇及其未来可能面临的挑战。</td></tr>
+      </tbody></table>
+      <div class="extra"><h4>要点速览</h4>
+        <ul class="keylines">
+          <li>张量网络是<span class="term"><b>经典模拟量子计算</b></span>的主力工具，直接关系到"量子优势到底从哪里来"的判断。</li>
+          <li>四大应用域：模拟、电路合成、纠错/缓解、量子机器学习。</li>
+          <li>开放问题：张量网络能否为量子机器学习带来真正优势，目前仍是未定论。</li>
+        </ul>
+        <div class="term"><b>术语：</b>tensor network 张量网络 · compressed representation 压缩表示 · quantum circuit synthesis 量子电路综合 · error mitigation 误差缓解</div>
+      </div>
+    </div>
+
+    <!-- P2 -->
+    <div class="paper" id="p2">
+      <div class="paper-head">
+        <div class="kicker"><span class="seq">PAPER 02</span><span class="tag nrp">Nature Reviews Physics</span><span class="tag rev">Review Article</span></div>
+        <h3>Barren plateaus in variational quantum computing</h3>
+        <p class="zh-title">变分量子计算中的贫瘠高原</p>
+        <div class="meta-grid">
+          <div><b>作者：</b>M. Larocca, S. Thanasilp, S. Wang, K. Sharma, J. Biamonte, P. J. Coles, L. Cincio, J. R. McClean, Z. Holmes, M. Cerezo（Los Alamos 国家实验室等）</div>
+          <div><b>卷期：</b>Nat. Rev. Phys. 7(4), 174–189 (2025)</div>
+          <div><b>在线发表：</b>2025-03-26</div>
+          <div class="doi"><b>DOI：</b>10.1038/s42254-025-00813-9</div>
+        </div>
+        <a class="src-link" href="https://www.nature.com/articles/s42254-025-00813-9" target="_blank" rel="noopener">查看 Nature 原文 ↗</a>
+        <a class="src-link alt" href="https://doi.org/10.1038/s42254-025-00813-9" target="_blank" rel="noopener">DOI ↗</a>
+      </div>
+      <div class="cmp-bar"><span class="lbl">视图切换</span>
+        <button class="vbtn on" data-mode="both">对照</button>
+        <button class="vbtn" data-mode="en">仅原文</button>
+        <button class="vbtn" data-mode="cn">仅译文</button>
+        <span class="note">摘要原文共 7 句 · 逐句对齐</span></div>
+      <table class="cmp"><thead><tr><th>English（原文）</th><th>中文（译文）</th></tr></thead><tbody>
+        <tr><td class="idx">1</td><td class="en">Variational quantum computing offers a flexible computational approach with a broad range of applications.</td><td class="cn">变分量子计算提供了一种灵活的计算方法，应用范围十分广泛。</td></tr>
+        <tr><td class="idx">2</td><td class="en">However, a key obstacle to realizing their potential is the barren plateau (BP) phenomenon.</td><td class="cn">然而，阻碍其潜力兑现的一个关键障碍，是"贫瘠高原"（barren plateau, BP）现象。</td></tr>
+        <tr><td class="idx">3</td><td class="en">When a model exhibits a BP, its parameter optimization landscape becomes exponentially flat and featureless as the problem size increases.</td><td class="cn">当模型出现贫瘠高原时，随着问题规模增大，其参数优化地形会变得指数级平坦、毫无起伏特征。</td></tr>
+        <tr><td class="idx">4</td><td class="en">Importantly, all the moving pieces of an algorithm — choices of ansatz, initial state, observable, loss function and hardware noise — can lead to BPs if they are ill-suited.</td><td class="cn">重要的是，算法的每一个环节——拟设（ansatz）、初态、可观测量、损失函数以及硬件噪声的选择——只要搭配不当，都可能导致贫瘠高原。</td></tr>
+        <tr><td class="idx">5</td><td class="en">As BPs strongly impact on trainability, researchers have dedicated considerable effort to develop theoretical and heuristic methods to understand and mitigate their effects.</td><td class="cn">由于贫瘠高原严重影响可训练性，研究者投入了大量精力，发展理论方法与启发式方法来理解并缓解其影响。</td></tr>
+        <tr><td class="idx">6</td><td class="en">As a result, the study of BPs has become a thriving area of research, influencing and exchanging ideas with other fields such as quantum optimal control, tensor networks and learning theory.</td><td class="cn">因此，贫瘠高原研究已成为蓬勃发展的领域，并与量子最优控制、张量网络、学习理论等其他领域相互影响、交流思想。</td></tr>
+        <tr><td class="idx">7</td><td class="en">This article provides a review of the current understanding of BPs and of the strategies that can — and cannot — avoid them.</td><td class="cn">本文综述了当前对贫瘠高原的理解，以及那些能够——和不能够——规避它们的策略。</td></tr>
+      </tbody></table>
+      <div class="extra"><h4>要点速览</h4>
+        <ul class="keylines">
+          <li>贫瘠高原 = 梯度指数级消失，<span class="term"><b>大模型 + 深电路几乎训不动</b></span>，是 VQE/QAOA 落地的最大障碍之一。</li>
+          <li>成因不止一个：拟设、初态、可观测量、损失函数、硬件噪声都可能触发。</li>
+          <li>与本站的 VQE/QAOA 章节直接呼应——读这篇能理解"为什么变分算法难扩展"。</li>
+        </ul>
+        <div class="term"><b>术语：</b>barren plateau 贫瘠高原 · ansatz 拟设 · trainability 可训练性 · optimization landscape 优化地形</div>
+      </div>
+    </div>
+
+    <!-- P3 -->
+    <div class="paper" id="p3">
+      <div class="paper-head">
+        <div class="kicker"><span class="seq">PAPER 03</span><span class="tag nrp">Nature Reviews Physics</span><span class="tag rev">Review Article</span></div>
+        <h3>Artificial intelligence for representing and characterizing quantum systems</h3>
+        <p class="zh-title">用人工智能表征与刻画量子系统</p>
+        <div class="meta-grid">
+          <div><b>作者：</b>Yuxuan Du（杜宇轩）, Yadong Wu（吴亚东）等（南洋理工 / 上海交大 / 港大 / UCSD 等）</div>
+          <div><b>卷期：</b>Nat. Rev. Phys. 8, 579–596 (2026)</div>
+          <div><b>在线发表：</b>2026 年（以 DOI 页面为准）</div>
+          <div class="doi"><b>DOI：</b>10.1038/s42254-026-00962-5</div>
+        </div>
+        <a class="src-link" href="https://www.nature.com/articles/s42254-026-00962-5" target="_blank" rel="noopener">查看 Nature 原文 ↗</a>
+        <a class="src-link alt" href="https://doi.org/10.1038/s42254-026-00962-5" target="_blank" rel="noopener">DOI ↗</a>
+      </div>
+      <div class="cmp-bar"><span class="lbl">视图切换</span>
+        <button class="vbtn on" data-mode="both">对照</button>
+        <button class="vbtn" data-mode="en">仅原文</button>
+        <button class="vbtn" data-mode="cn">仅译文</button>
+        <span class="note">摘要原文共 7 句 · 逐句对齐</span></div>
+      <table class="cmp"><thead><tr><th>English（原文）</th><th>中文（译文）</th></tr></thead><tbody>
+        <tr><td class="idx">1</td><td class="en">Efficient characterization of large-scale quantum systems, especially those produced by quantum analog simulators and megaquop quantum computers, poses a central challenge in quantum science due to the exponential scaling of the Hilbert space with respect to system size.</td><td class="cn">由于希尔伯特空间随系统规模呈指数级膨胀，高效刻画大规模量子系统——尤其是量子模拟器和"兆量子门"（megaquop）量子计算机所产生的系统——构成了量子科学的一项核心挑战。</td></tr>
+        <tr><td class="idx">2</td><td class="en">Recent advances in artificial intelligence (AI), with its aptitude for high-dimensional pattern recognition and function approximation, have emerged as a powerful tool to address this challenge.</td><td class="cn">人工智能（AI）近期的进展，凭借其在高维模式识别与函数逼近方面的专长，已成为应对这一挑战的有力工具。</td></tr>
+        <tr><td class="idx">3</td><td class="en">A growing body of research has leveraged AI to represent and characterize scalable quantum systems, spanning from theoretical foundations to experimental realizations.</td><td class="cn">越来越多的研究利用 AI 来表示与刻画可扩展的量子系统，涵盖从理论基础到实验实现的各个层面。</td></tr>
+        <tr><td class="idx">4</td><td class="en">Depending on how prior knowledge and learning architectures are incorporated, the integration of AI into quantum system characterization can be categorized into three synergistic paradigms: machine learning, and, in particular, deep learning and language models.</td><td class="cn">依据先验知识与学习架构的融入方式，将 AI 引入量子系统刻画可分为三种协同范式：机器学习，尤其是深度学习与语言模型。</td></tr>
+        <tr><td class="idx">5</td><td class="en">This review discusses how each of these AI paradigms contributes to two core tasks in quantum systems characterization: quantum property prediction and the construction of surrogates for quantum states.</td><td class="cn">本综述讨论上述各 AI 范式如何服务于量子系统刻画的两项核心任务：量子性质预测，以及量子态代理模型（surrogate）的构建。</td></tr>
+        <tr><td class="idx">6</td><td class="en">These tasks underlie diverse applications, from quantum certification and benchmarking to the enhancement of quantum algorithms and the understanding of strongly correlated phases of matter.</td><td class="cn">这些任务支撑着多样应用，从量子认证与基准测试，到量子算法的增强，再到对强关联物质相的理解。</td></tr>
+        <tr><td class="idx">7</td><td class="en">Key challenges and open questions are also discussed, together with future prospects at the interface of AI and quantum science.</td><td class="cn">文中还讨论了关键挑战与开放问题，以及 AI 与量子科学交叉领域的未来前景。</td></tr>
+      </tbody></table>
+      <div class="extra"><h4>要点速览</h4>
+        <ul class="keylines">
+          <li>用 AI 绕开"希尔伯特空间指数爆炸"：让神经网络学着当量子态的代理模型。</li>
+          <li>两大任务：<span class="term"><b>量子性质预测</b></span> + <span class="term"><b>量子态代理构建</b></span>。</li>
+          <li>对前端转岗者的启发：AI + 量子是当下最热交叉点，和你的工程背景契合度最高。</li>
+        </ul>
+        <div class="term"><b>术语：</b>Hilbert space 希尔伯特空间 · surrogate model 代理模型 · benchmark 基准测试 · strongly correlated 强关联</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><div class="no">02 / FINANCE</div><h2>量子计算 × 金融</h2>
+      <p>金融是量子计算最被看好的落地场景之一。以下三篇覆盖"权威全景""系统性综述""效率实证"三种角度，均为英文摘要逐句对照。</p></div>
+
+    <!-- P4 -->
+    <div class="paper" id="p4">
+      <div class="paper-head">
+        <div class="kicker"><span class="seq">PAPER 04</span><span class="tag nrp">Nature Reviews Physics</span><span class="tag fin">量子金融 · 权威全景</span></div>
+        <h3>Quantum computing for finance</h3>
+        <p class="zh-title">面向金融的量子计算</p>
+        <div class="meta-grid">
+          <div><b>作者：</b>D. Herman, C. Googin, X. Liu, Y. Sun, A. Galda, I. Safro, M. Pistoia, Y. Alexeev（IBM Quantum 团队）</div>
+          <div><b>卷期：</b>Nat. Rev. Phys. 5, 450–465 (2023)</div>
+          <div><b>发表：</b>2023-07-11</div>
+          <div class="doi"><b>DOI：</b>10.1038/s42254-023-00603-1</div>
+        </div>
+        <a class="src-link" href="https://www.nature.com/articles/s42254-023-00603-1" target="_blank" rel="noopener">查看 Nature 原文 ↗</a>
+        <a class="src-link alt" href="https://doi.org/10.1038/s42254-023-00603-1" target="_blank" rel="noopener">DOI ↗</a>
+      </div>
+      <div class="cmp-bar"><span class="lbl">视图切换</span>
+        <button class="vbtn on" data-mode="both">对照</button>
+        <button class="vbtn" data-mode="en">仅原文</button>
+        <button class="vbtn" data-mode="cn">仅译文</button>
+        <span class="note">摘要原文共 4 句 · 逐句对齐</span></div>
+      <table class="cmp"><thead><tr><th>English（原文）</th><th>中文（译文）</th></tr></thead><tbody>
+        <tr><td class="idx">1</td><td class="en">Quantum computers are expected to surpass the computational capabilities of classical computers and have a transformative impact on numerous industry sectors.</td><td class="cn">量子计算机有望超越经典计算机的计算能力，并对众多行业产生变革性影响。</td></tr>
+        <tr><td class="idx">2</td><td class="en">We present a comprehensive summary of the state of the art of quantum computing for financial applications, with particular emphasis on stochastic modelling, optimization and machine learning.</td><td class="cn">我们全面梳理了量子计算在金融应用中的最新进展，重点聚焦随机建模、优化与机器学习三大方向。</td></tr>
+        <tr><td class="idx">3</td><td class="en">This Review is aimed at physicists, so it outlines the classical techniques used by the financial industry and discusses the potential advantages and limitations of quantum techniques.</td><td class="cn">本综述面向物理学家，因此先概述金融行业使用的经典技术，再讨论量子技术的潜在优势与局限。</td></tr>
+        <tr><td class="idx">4</td><td class="en">Finally, we look at the challenges that physicists could help tackle.</td><td class="cn">最后，我们展望了物理学家可以协助应对的那些挑战。</td></tr>
+      </tbody></table>
+      <div class="extra"><h4>要点速览（含 Key points 提炼）</h4>
+        <ul class="keylines">
+          <li>三大应用主线：<span class="term"><b>随机建模</b></span>（衍生品定价、蒙特卡洛、Greeks）、<span class="term"><b>优化</b></span>（投资组合、组合优化）、<span class="term"><b>机器学习</b></span>（分类、生成模型、强化学习）。</li>
+          <li>量子蒙特卡洛积分与梯度估计理论上可带来<b>平方级加速</b>，但要真正落地仍需大幅降低量子资源开销。</li>
+          <li>金融优化问题可以是连续（凸/非凸）、离散或混合的，对应不同量子算法。</li>
+        </ul>
+        <div class="term"><b>术语：</b>stochastic modelling 随机建模 · derivative pricing 衍生品定价 · quadratic speedup 平方加速 · fault-tolerant 容错</div>
+      </div>
+    </div>
+
+    <!-- P5 -->
+    <div class="paper" id="p5">
+      <div class="paper-head">
+        <div class="kicker"><span class="seq">PAPER 05</span><span class="tag fin">Financial Innovation</span><span class="tag rev">Systematic Review</span></div>
+        <h3>From portfolio optimization to quantum blockchain and security: a systematic review of quantum computing in finance</h3>
+        <p class="zh-title">从投资组合优化到量子区块链与安全：量子计算在金融中的系统性综述</p>
+        <div class="meta-grid">
+          <div><b>作者：</b>A. S. Naik, E. Yeniaras, G. Hellstern, G. Prasad, S. K. L. P. Vishwakarma</div>
+          <div><b>期刊：</b>Financial Innovation（Springer Nature，开放获取）</div>
+          <div><b>发表：</b>2025-02-26</div>
+          <div class="doi"><b>DOI：</b>10.1186/s40854-025-00751-6</div>
+        </div>
+        <a class="src-link" href="https://link.springer.com/article/10.1186/s40854-025-00751-6" target="_blank" rel="noopener">查看 Springer 原文 ↗</a>
+        <a class="src-link alt" href="https://doi.org/10.1186/s40854-025-00751-6" target="_blank" rel="noopener">DOI ↗</a>
+      </div>
+      <div class="cmp-bar"><span class="lbl">视图切换</span>
+        <button class="vbtn on" data-mode="both">对照</button>
+        <button class="vbtn" data-mode="en">仅原文</button>
+        <button class="vbtn" data-mode="cn">仅译文</button>
+        <span class="note">摘要原文共 11 句 · 逐句对齐</span></div>
+      <table class="cmp"><thead><tr><th>English（原文）</th><th>中文（译文）</th></tr></thead><tbody>
+        <tr><td class="idx">1</td><td class="en">The rapid advancement of quantum computing has sparked a considerable increase in research attention to quantum technologies.</td><td class="cn">量子计算的快速进展，引发了学界对量子技术的大量研究关注。</td></tr>
+        <tr><td class="idx">2</td><td class="en">These advances span fundamental theoretical inquiries into quantum information and the exploration of diverse applications arising from this evolving quantum computing paradigm.</td><td class="cn">这些进展既涵盖对量子信息的基础理论探究，也涵盖对这一不断演进的量子计算范式所衍生出的多样应用的探索。</td></tr>
+        <tr><td class="idx">3</td><td class="en">The scope of the related research is notably diverse.</td><td class="cn">相关研究的范围极为广泛。</td></tr>
+        <tr><td class="idx">4</td><td class="en">This paper consolidates and presents quantum computing research related to the financial sector.</td><td class="cn">本文整合并呈现了与金融领域相关的量子计算研究。</td></tr>
+        <tr><td class="idx">5</td><td class="en">The finance applications considered in this study include portfolio optimization, fraud detection, and Monte Carlo methods for derivative pricing and risk calculation.</td><td class="cn">本研究考察的金融应用包括投资组合优化、欺诈检测，以及用于衍生品定价与风险计算的蒙特卡洛方法。</td></tr>
+        <tr><td class="idx">6</td><td class="en">In addition, we provide a comprehensive analysis of quantum computing's applications and effects on blockchain technologies, particularly in relation to cryptocurrencies, which are central to financial technology research.</td><td class="cn">此外，我们对量子计算在区块链技术中的应用及影响进行了全面分析，尤其聚焦于加密货币——它们是金融科技研究的核心议题。</td></tr>
+        <tr><td class="idx">7</td><td class="en">As discussed in this study, quantum computing applications in finance are based on fundamental quantum physics principles and key quantum algorithms.</td><td class="cn">如本文所述，量子计算在金融中的应用建立在量子物理的基本原理与关键量子算法之上。</td></tr>
+        <tr><td class="idx">8</td><td class="en">This review aims to bridge the research gap between quantum computing and finance.</td><td class="cn">本综述旨在弥合量子计算与金融之间的研究鸿沟。</td></tr>
+        <tr><td class="idx">9</td><td class="en">We adopt a two-fold methodology, involving an analysis of quantum algorithms, followed by a discussion of their applications in specific financial contexts.</td><td class="cn">我们采用双重方法：先分析量子算法，再讨论它们在具体金融场景中的应用。</td></tr>
+        <tr><td class="idx">10</td><td class="en">Our study is based on an extensive review of online academic databases, search tools, online journal repositories, and whitepapers from 1952 to 2023, including CiteSeerX, DBLP, ResearchGate, Semantic Scholar, and scientific conference publications.</td><td class="cn">我们的研究基于对在线学术数据库、搜索工具、在线期刊库以及 1952 至 2023 年白皮书的广泛梳理，涵盖 CiteSeerX、DBLP、ResearchGate、Semantic Scholar 及科学会议论文。</td></tr>
+        <tr><td class="idx">11</td><td class="en">We present state-of-the-art findings at the intersection of finance and quantum technology and highlight open research questions that will be valuable for industry practitioners and academicians as they shape future research agendas.</td><td class="cn">我们呈现了金融与量子技术交叉领域的前沿成果，并指出开放的研究问题——这些问题对业界从业者与学术界制定未来研究议程具有参考价值。</td></tr>
+      </tbody></table>
+      <div class="extra"><h4>要点速览</h4>
+        <ul class="keylines">
+          <li>覆盖面比 P4 更偏"应用清单"：<span class="term"><b>投资组合优化 / 欺诈检测 / 衍生品定价 / 风险计算 / 区块链与加密货币</b></span>。</li>
+          <li>方法：先梳理量子算法，再逐一讨论金融场景，文献跨度 1952–2023。</li>
+          <li>开放获取，适合直接下载 PDF 通读；与 P4 搭配看，一篇讲"原理"，一篇讲"落地清单"。</li>
+        </ul>
+        <div class="term"><b>术语：</b>portfolio optimization 投资组合优化 · fraud detection 欺诈检测 · Monte Carlo 蒙特卡洛 · systematic review 系统性综述</div>
+      </div>
+    </div>
+
+    <!-- P6 -->
+    <div class="paper" id="p6">
+      <div class="paper-head">
+        <div class="kicker"><span class="seq">PAPER 06</span><span class="tag fin">Computational Economics</span><span class="tag rev">Review</span></div>
+        <h3>Quantum Finance: Exploring the Implications of Quantum Computing on Financial Models</h3>
+        <p class="zh-title">量子金融：探索量子计算对金融模型的影响</p>
+        <div class="meta-grid">
+          <div><b>作者：</b>Jiawei Zhou</div>
+          <div><b>卷期：</b>Computational Economics 67, 1043–1072 (2026)</div>
+          <div><b>在线发表：</b>2025-03-06</div>
+          <div class="doi"><b>DOI：</b>10.1007/s10614-025-10894-4</div>
+        </div>
+        <a class="src-link" href="https://link.springer.com/article/10.1007/s10614-025-10894-4" target="_blank" rel="noopener">查看 Springer 原文 ↗</a>
+        <a class="src-link alt" href="https://doi.org/10.1007/s10614-025-10894-4" target="_blank" rel="noopener">DOI ↗</a>
+      </div>
+      <div class="cmp-bar"><span class="lbl">视图切换</span>
+        <button class="vbtn on" data-mode="both">对照</button>
+        <button class="vbtn" data-mode="en">仅原文</button>
+        <button class="vbtn" data-mode="cn">仅译文</button>
+        <span class="note">摘要原文共 11 句 · 逐句对齐</span></div>
+      <table class="cmp"><thead><tr><th>English（原文）</th><th>中文（译文）</th></tr></thead><tbody>
+        <tr><td class="idx">1</td><td class="en">Quantum computing is revolutionizing computational methods in finance by enhancing efficiency and accuracy in financial modeling and risk management.</td><td class="cn">量子计算正通过提升金融建模与风险管理的效率和准确性，革新金融领域的计算方法。</td></tr>
+        <tr><td class="idx">2</td><td class="en">This review explores the impact of quantum computing in finance, focusing on derivative pricing, risk management, and portfolio optimization.</td><td class="cn">本综述探讨量子计算在金融中的影响，重点关注衍生品定价、风险管理与投资组合优化。</td></tr>
+        <tr><td class="idx">3</td><td class="en">It analyzes the benefits, limitations, and future implications of integrating quantum technologies with classical financial systems.</td><td class="cn">文中分析了将量子技术与经典金融系统相融合的收益、局限与未来影响。</td></tr>
+        <tr><td class="idx">4</td><td class="en">A comprehensive review of quantum Monte Carlo methods, quantum algorithms, and their financial applications was conducted.</td><td class="cn">作者对量子蒙特卡洛方法、量子算法及其金融应用进行了全面梳理。</td></tr>
+        <tr><td class="idx">5</td><td class="en">Theoretical foundations, including Chebyshev's inequality and Grover's search method, were evaluated for their role in enhancing sampling efficiency and predictive accuracy.</td><td class="cn">文章评估了包括切比雪夫不等式与 Grover 搜索方法在内的理论基础，考察它们在提升采样效率与预测准确性中的作用。</td></tr>
+        <tr><td class="idx">6</td><td class="en">Empirical studies and use cases demonstrate the practical implications of quantum computing in pricing financial derivatives and managing risk through Value at Risk and Conditional Value at Risk assessments.</td><td class="cn">实证研究与用例展示了量子计算在金融衍生品定价，以及通过风险价值（VaR）与条件风险价值（CVaR）评估进行风险管理方面的实际意义。</td></tr>
+        <tr><td class="idx">7</td><td class="en">The critical findings reveal that Quantum Monte Carlo algorithms provide substantial efficiency gains, reducing sample size requirements by up to fourfold compared to classical methods.</td><td class="cn">关键发现表明，量子蒙特卡洛算法带来显著效率提升：相较经典方法，所需样本量最多可减少至四分之一。</td></tr>
+        <tr><td class="idx">8</td><td class="en">Techniques employed in prior studies highlight the effectiveness of Quantum Amplitude Estimation for derivative pricing and risk analysis.</td><td class="cn">既往研究采用的技术凸显了量子振幅估计在衍生品定价与风险分析中的有效性。</td></tr>
+        <tr><td class="idx">9</td><td class="en">However, challenges persist in scalability, data quality, integration with classical systems, and compliance with regulatory standards.</td><td class="cn">然而，在可扩展性、数据质量、与经典系统的集成以及监管合规方面，挑战依然存在。</td></tr>
+        <tr><td class="idx">10</td><td class="en">This research contributes to the current body of knowledge by providing a comprehensive analysis of quantum algorithms' practical applications in derivative pricing, risk management, and portfolio optimization, demonstrating the efficiency gains and limitations of quantum approaches.</td><td class="cn">本研究通过对量子算法在衍生品定价、风险管理与投资组合优化中的实际应用进行综合分析，展示了量子方法的效率增益与局限，从而丰富了现有知识体系。</td></tr>
+        <tr><td class="idx">11</td><td class="en">Future research should explore hybrid quantum–classical frameworks, quantum applications in blockchain, and enhanced quantum cryptography to ensure secure and efficient financial transactions.</td><td class="cn">未来研究应探索量子—经典混合框架、量子在区块链中的应用，以及更强化的量子密码学，以确保金融交易的安全与高效。</td></tr>
+      </tbody></table>
+      <div class="extra"><h4>要点速览</h4>
+        <ul class="keylines">
+          <li>给了<span class="term"><b>可量化的收益</b></span>：量子蒙特卡洛最多把样本量降到经典的 1/4（对应 Grover 式平方加速）。</li>
+          <li>核心工具：Quantum Amplitude Estimation（量子振幅估计）、切比雪夫不等式、Grover 搜索。</li>
+          <li>风险指标落在 VaR / CVaR；短板是可扩展性、数据质量、系统集成与合规。</li>
+        </ul>
+        <div class="term"><b>术语：</b>Quantum Monte Carlo 量子蒙特卡洛 · amplitude estimation 振幅估计 · VaR 风险价值 · CVaR 条件风险价值</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><div class="no">03 / READING</div><h2>怎么读这组论文</h2>
+      <p>给零基础转岗者的一条最短路径。</p></div>
+    <div class="ov">
+      <table>
+        <thead><tr><th style="width:90px">顺序</th><th>读哪篇</th><th>目的</th></tr></thead>
+        <tbody>
+          <tr><td>① 先全景</td><td>P4 <i>Quantum computing for finance</i></td><td>先建立"金融里到底有哪些量子应用场景"的地图，摘要短、要点清晰。</td></tr>
+          <tr><td>② 再清单</td><td>P5 系统性综述</td><td>按应用逐项补齐：组合优化、欺诈检测、定价、区块链。</td></tr>
+          <tr><td>③ 看数字</td><td>P6  Computational Economics</td><td>拿到"样本量降到 1/4"这类可写进面试的量化结论。</td></tr>
+          <tr><td>④ 补理论</td><td>P1 张量网络 / P2 贫瘠高原</td><td>理解"为什么模拟难、为什么训练难"，补足算法侧的底层认知。</td></tr>
+          <tr><td>⑤ 追前沿</td><td>P3 AI 表征量子系统</td><td>看你已有的 AI 工程经验如何迁移到量子方向。</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="notice">⚖️ <b>引用提醒：</b>页面中的译文仅供学习对照，正式场合请引用出版社原文；DOI 是论文的永久标识，用 DOI 检索永远不会失效。</div>
+  </section>
+</div>
+
+<footer>量子计算学习站 · 前沿论文对照页 · 原文版权归各出版社与作者所有</footer>
+<script>
+document.querySelectorAll('.cmp-bar').forEach(function(bar){
+  var btns=bar.querySelectorAll('.vbtn');
+  btns.forEach(function(b){
+    b.addEventListener('click',function(){
+      var mode=b.getAttribute('data-mode');
+      document.body.classList.remove('en-only','cn-only');
+      if(mode==='en')document.body.classList.add('en-only');
+      if(mode==='cn')document.body.classList.add('cn-only');
+      btns.forEach(function(x){x.classList.toggle('on',x===b)});
+    });
+  });
+});
+</script>
+</body>
+</html>
