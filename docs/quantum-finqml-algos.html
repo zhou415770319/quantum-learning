@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QSVM 与 QPCA 面试版 | 量子计算学习站</title>
+<style>
+:root{--ink:#0f172a;--body:#334155;--muted:#64748b;--line:#e2e8f0;--bg:#f8fafc;
+--brand:#1e3a8a;--accent:#0d9488;--card:#ffffff;--code-bg:#f1f5f9;}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI","Microsoft YaHei",system-ui,sans-serif;
+color:var(--body);background:var(--bg);line-height:1.75;font-size:16px}
+.topbar{position:sticky;top:0;z-index:9;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);
+border-bottom:1px solid var(--line);padding:12px 24px;display:flex;gap:16px;align-items:center}
+.topbar a.home{font-weight:700;color:var(--brand);text-decoration:none}
+.topbar a.back{color:var(--accent);text-decoration:none;font-size:14px}
+.wrap{max-width:960px;margin:0 auto;padding:40px 24px 80px}
+h1{font-size:32px;color:var(--ink);border-bottom:3px solid var(--accent);padding-bottom:12px}
+h2{font-size:24px;color:var(--brand);margin-top:44px;border-left:5px solid var(--accent);padding-left:12px}
+h3{font-size:19px;color:var(--ink);margin-top:28px}
+blockquote{margin:16px 0;padding:12px 18px;background:#eff6ff;border-left:4px solid var(--brand);
+border-radius:0 8px 8px 0;color:#1e40af}
+table{border-collapse:collapse;width:100%;margin:18px 0;background:var(--card);font-size:14.5px}
+th{background:#1e3a8a;color:#fff;padding:9px 12px;text-align:left}
+td{border:1px solid var(--line);padding:8px 12px;vertical-align:top}
+tr:nth-child(even) td{background:#f8fafc}
+code{background:var(--code-bg);padding:2px 6px;border-radius:4px;font-size:.92em;
+font-family:Consolas,Menlo,monospace;color:#0f172a}
+pre{background:#0f172a;color:#e2e8f0;padding:18px;border-radius:10px;overflow-x:auto}
+pre code{background:none;color:inherit;padding:0}
+hr{border:none;border-top:1px solid var(--line);margin:40px 0}
+details{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:12px 0}
+summary{cursor:pointer;font-weight:600;color:var(--brand)}
+ul li,ol li{margin:4px 0}
+strong{color:var(--ink)}
+.dmath{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);
+border-radius:8px;padding:14px 20px;margin:14px 0;font-family:Georgia,'Times New Roman',serif;
+font-size:17px;color:var(--ink);overflow-x:auto;white-space:pre-wrap}
+</style></head>
+<body>
+<nav class="topbar">
+  <a class="home" href="../index.html">⚛ 量子计算学习站</a>
+  <a class="back" href="../index.html">← 返回首页</a>
+</nav>
+<div class="wrap"><h1 id="qsvm-qpca">QSVM 与 QPCA —— 面试版（量子机器学习算法）</h1>
+<blockquote>
+<p>这两篇补上量子金融算法家族的另外两个成员：<strong>QSVM（量子支持向量机）</strong> 负责分类与核方法，<strong>QPCA（量子主成分分析）</strong> 负责降维与特征提取。格式与八大量子算法一致：一句话定位 → 原理直观理解 → 数学形式 → 金融应用 → 优缺点 → 面试高频问答。公式为 Unicode 记法，离线可读。</p>
+</blockquote>
+<hr />
+<h2 id="0">0. 先看它们在整个算法版图里的位置</h2>
+<p>八大量子算法解决的是"优化、期望估计、采样、生成、压缩"，而 QSVM / QPCA 补上了量子机器学习最经典的两块——<strong>分类</strong> 和 <strong>降维</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>算法</th>
+<th>全称</th>
+<th>一句话定位</th>
+<th>典型金融场景</th>
+<th>量子类型</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>QSVM</strong></td>
+<td>Quantum Support Vector Machine</td>
+<td>用量子线路算核矩阵，隐式升到高维再分类</td>
+<td>信用评分、欺诈/异常检测、客户分群</td>
+<td>变分 / 核方法</td>
+</tr>
+<tr>
+<td><strong>QPCA</strong></td>
+<td>Quantum Principal Component Analysis</td>
+<td>用量子相位估计一次读出协方差矩阵的主成分</td>
+<td>风险因子降维、组合特征提取</td>
+<td>相位估计 / 偏容错</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>说明：QSVM / QPCA 的近期代表论文多在<strong>恶意软件检测、医疗分类、算法理论改进</strong>上（见本站「前沿论文」页 P7–P10），金融场景在表中标注为<strong>方向性应用</strong>（把方法迁移到金融任务的自然用法），而非声称已有权威机构落地数字。面试时要能区分"论文实证"和"合理迁移"。</p>
+</blockquote>
+<hr />
+<h2 id="1-qsvm">1. QSVM：量子支持向量机（量子核分类）</h2>
+<h3 id="_1">一句话定位</h3>
+<p>经典 SVM 的"核技巧"交给量子线路来做：用量子态在高维希尔伯特空间里隐式算内积，得到一个经典算不划算的核矩阵，再喂给经典 SVM 求解。</p>
+<h3 id="_2">原理直观理解</h3>
+<p>SVM 要在一堆数据里画一条最宽的"分界马路"。数据混在一起、纸上画不开时，用<strong>核技巧</strong>把它映射到高维空间再分。问题是要升维到"数不清的层数"，普通电脑得一层层数距离，算不过来。</p>
+<p>量子电脑的招数是：把每个样本编码成一个量子态 |φ(x)⟩，这个态天然活在一个指数大的空间里。两个样本"在高维空间里有多像"，就是它们量子态的<strong>内积模平方</strong>——量子线路跑一次就能估计出来。这一步叫<strong>量子核（quantum kernel）</strong>。核矩阵算好后，剩下的 SVM 求解完全是经典的。</p>
+<h3 id="_3">数学形式</h3>
+<p>把样本 x 用参数化量子线路（feature map）编码成量子态：</p>
+<div class="dmath">|φ(x)⟩ = U_φ(x) |0⟩^(⊗n)</div>
+<p>量子核定义为两个量子态内积的模平方：</p>
+<div class="dmath">K(xᵢ, xⱼ) = |⟨φ(xᵢ) | φ(xⱼ)⟩|²</div>
+<p>逐对计算得到核矩阵 K，再交给经典 SVM 求决策函数：</p>
+<div class="dmath">f(x) = sgn( Σᵢ αᵢ yᵢ K(xᵢ, x) + b )</div>
+<p>常见 feature map：<code>ZZFeatureMap</code>（用 ZZ 相互作用编码相关）、<code>PauliFeatureMap</code>（Pauli 旋转编码）。面试要点：<strong>量子只负责核矩阵这一块，分类边界仍是经典 SVM 算的</strong>——这是"混合算法"的典型形态。</p>
+<h3 id="_4">金融应用与真实案例</h3>
+<ul>
+<li><strong>信用评分 / 违约预测</strong>：把客户的收入、负债、历史还款等特征编码成量子态，量子核在高维空间 separating 好坏客户，尤其适合特征间有复杂非线性关联的中小样本场景（方向性应用）。</li>
+<li><strong>欺诈 / 异常检测</strong>：少数类样本稀少时不平衡数据突出；论文 P8（IJCNN 2025）在三套医疗不平衡数据上发现 <strong>QSVM 全面优于 QNN</strong>，结论可迁移到金融欺诈的不平衡场景。</li>
+<li><strong>工程实证</strong>：论文 P7（arXiv:2510.06803）在 IBM 真机上实测 QSVM，暴露了电路未转译、作业过大等坑——对做工程落地的人参考价值高。</li>
+</ul>
+<h3 id="_5">优缺点</h3>
+<ul>
+<li>✅ 隐式高维特征：不用显式构造高维向量，量子态天然承载</li>
+<li>✅ 混合架构：核矩阵之外复用成熟经典 SVM，落地路径清晰</li>
+<li>❌ 核矩阵需 N² 次线路运行（N 为样本数），样本一大成本陡增</li>
+<li>❌ NISQ 噪声直接污染核值，真机上核矩阵可能不再半正定</li>
+</ul>
+<hr />
+<h2 id="2-qpca">2. QPCA：量子主成分分析（量子降维）</h2>
+<h3 id="_6">一句话定位</h3>
+<p>把协方差矩阵编码成量子态（密度矩阵），用量子相位估计<strong>一次性</strong>把本征值和本征向量（即主成分）读出来，理论上比经典 PCA 指数快。</p>
+<h3 id="_7">原理直观理解</h3>
+<p>PCA 是"找最重要的角度"：在又多又乱的数据里挑出方差最大的几个方向，丢掉不重要的，达到降维。经典做法要先算出协方差矩阵这个大表，再逐格找特征值/特征向量，数据一多就慢到算不动。</p>
+<p>QPCA 的想法：把数据装进一个量子"水晶球"（密度矩阵 ρ），对它做指数化 e^(−iρt) 后用<strong>量子相位估计</strong>这把"魔法尺子"——本征值 λ 会被翻译成相位，一次读相位就读出重要性。结果就是主成分。</p>
+<h3 id="_8">数学形式</h3>
+<p>把 N 个样本装成密度矩阵（协方差的量子版本）：</p>
+<div class="dmath">ρ = (1/N) Σ_k |x_k⟩⟨x_k|</div>
+<p>对 ρ 指数化并用量子相位估计提取本征值 λ（主成分方差）：</p>
+<div class="dmath">e^(−iρt) |ψ_j⟩ = e^(−iλⱼ t) |ψ_j⟩   —QPE→   相位 φⱼ = λⱼ t / 2π</div>
+<p>读出相位即得本征值，对应的本征态 |ψⱼ⟩ 就是第 j 个主成分方向，按 λ 从大到小取前几个即完成降维。</p>
+<p><strong>最新进展</strong>（论文 P9 / P10，2025）：原始 Lloyd 2014 QPCA 依赖 QRAM / 黑盒访问；新工作用 <strong>QSVT（量子奇异值变换）</strong> 重构 PCA，并给出<strong>不依赖 oracle</strong> 的版本，还证明量子矩阵求逆无法达到 κ^(1−γ) 的亚线性复杂度（κ 为条件数）——提醒"量子加速"有边界。</p>
+<h3 id="_9">金融应用与真实案例</h3>
+<ul>
+<li><strong>风险因子降维</strong>：金融风险模型常有几千个候选因子，QPCA 把协方差矩阵的主成分一次读出，挑出真正驱动风险的那几个因子（方向性应用，对应经典风险模型的因子降维）。</li>
+<li><strong>组合特征提取</strong>：把资产收益的协方差结构压成少数主成分，供后续组合优化 / 风险预算使用，与 QUBO+QAOA 的选股流程衔接。</li>
+<li><strong>理论参照</strong>：复杂度下界结论（P10）提示：别把 QPCA 当"万能加速器"，条件数 κ 大时优势会消失——这是面试里的加分点。</li>
+</ul>
+<h3 id="_10">优缺点</h3>
+<ul>
+<li>✅ 理论上对低秩、大维度数据有指数级加速</li>
+<li>✅ 直接输出本征态，便于后续量子任务衔接</li>
+<li>❌ 态制备 / 相位估计线路深，对容错要求高，近期硬件难跑</li>
+<li>❌ 依赖数据加载（QRAM），且输出读取受限（no-cloning 不能复制态）</li>
+</ul>
+<hr />
+<h2 id="3">3. 面试高频总问答</h2>
+<ol>
+<li><strong>QSVM 的"量子"体现在哪？</strong> 只在量子核矩阵的计算——用参数化线路在高维希尔伯特空间隐式算内积；SVM 的求解仍是经典的。</li>
+<li><strong>量子核为什么会快？</strong> 量子态 living 在指数维空间，内积可隐式计算，避免显式构造高维特征向量。但要诚实：核矩阵 N² 次线路运行是其瓶颈，并非对所有数据都快。</li>
+<li><strong>QSVM 什么时候可能不如经典？</strong> 样本量大（N² 次线路太贵）、噪声高（核值失真）、或经典核已够用时。</li>
+<li><strong>QPCA 的核心工具是什么？</strong> 密度矩阵指数化 + 量子相位估计，把本征值翻译成相位一次读出。</li>
+<li><strong>QPCA 相比经典 PCA 的加速有条件吗？</strong> 有。需要高效态制备、低秩假设，且复杂度受条件数 κ 约束；新工作（P10）给出求逆复杂度下界。</li>
+<li><strong>QSVM 分类 vs QPCA 降维，怎么组合用？</strong> 典型管线是 QPCA 先降维去噪 → QSVM 在精简特征上分类，二者都是变分/核方法家族，可与本站八大量子算法互相衔接。</li>
+</ol>
+<hr />
+<h2 id="4">4. 与八大量子算法的衔接速查</h2>
+<table>
+<thead>
+<tr>
+<th>你的任务</th>
+<th>用哪个算法</th>
+<th>搭配</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>从一堆特征里挑重点</td>
+<td>QPCA 降维</td>
+<td>先降维再去噪分类</td>
+</tr>
+<tr>
+<td>Classify 客户好坏 / 欺诈</td>
+<td>QSVM</td>
+<td>接 QPCA 输出的主成分</td>
+</tr>
+<tr>
+<td>选股、组合优化</td>
+<td>QUBO → QAOA</td>
+<td>与 QPCA 特征衔接</td>
+</tr>
+<tr>
+<td>算期权价 / VaR</td>
+<td>QAE</td>
+<td>独立链路</td>
+</tr>
+<tr>
+<td>找欺诈团伙</td>
+<td>GBS</td>
+<td>可与 QSVM 互补</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>一句话收尾：<strong>QSVM 管"分"、QPCA 管"降"</strong>，是量子机器学习进金融最自然的两个入口——先降维、再分类，再喂给优化/定价算法，整条链路就串起来了。</p>
+</blockquote></div>
+</body></html>
