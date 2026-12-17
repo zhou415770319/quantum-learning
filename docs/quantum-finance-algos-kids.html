@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>八个量子小伙伴帮银行解决难题（小学生版） | 量子计算学习站</title>
+<style>
+:root{--ink:#0f172a;--body:#334155;--muted:#64748b;--line:#e2e8f0;--bg:#f8fafc;
+--brand:#1e3a8a;--accent:#0d9488;--card:#ffffff;--code-bg:#f1f5f9;}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI","Microsoft YaHei",system-ui,sans-serif;
+color:var(--body);background:var(--bg);line-height:1.75;font-size:16px}
+.topbar{position:sticky;top:0;z-index:9;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);
+border-bottom:1px solid var(--line);padding:12px 24px;display:flex;gap:16px;align-items:center}
+.topbar a.home{font-weight:700;color:var(--brand);text-decoration:none}
+.topbar a.back{color:var(--accent);text-decoration:none;font-size:14px}
+.wrap{max-width:960px;margin:0 auto;padding:40px 24px 80px}
+h1{font-size:32px;color:var(--ink);border-bottom:3px solid var(--accent);padding-bottom:12px}
+h2{font-size:24px;color:var(--brand);margin-top:44px;border-left:5px solid var(--accent);padding-left:12px}
+h3{font-size:19px;color:var(--ink);margin-top:28px}
+blockquote{margin:16px 0;padding:12px 18px;background:#eff6ff;border-left:4px solid var(--brand);
+border-radius:0 8px 8px 0;color:#1e40af}
+table{border-collapse:collapse;width:100%;margin:18px 0;background:var(--card);font-size:14.5px}
+th{background:#1e3a8a;color:#fff;padding:9px 12px;text-align:left}
+td{border:1px solid var(--line);padding:8px 12px;vertical-align:top}
+tr:nth-child(even) td{background:#f8fafc}
+code{background:var(--code-bg);padding:2px 6px;border-radius:4px;font-size:.92em;
+font-family:Consolas,Menlo,monospace;color:#0f172a}
+pre{background:#0f172a;color:#e2e8f0;padding:18px;border-radius:10px;overflow-x:auto}
+pre code{background:none;color:inherit;padding:0}
+hr{border:none;border-top:1px solid var(--line);margin:40px 0}
+details{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:12px 0}
+summary{cursor:pointer;font-weight:600;color:var(--brand)}
+ul li,ol li{margin:4px 0}
+strong{color:var(--ink)}
+.dmath{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);
+border-radius:8px;padding:14px 20px;margin:14px 0;font-family:Georgia,'Times New Roman',serif;
+font-size:17px;color:var(--ink);overflow-x:auto;white-space:pre-wrap}
+</style></head>
+<body>
+<nav class="topbar">
+  <a class="home" href="../index.html">⚛ 量子计算学习站</a>
+  <a class="back" href="../index.html">← 返回首页</a>
+</nav>
+<div class="wrap"><h1 id="_1">八个量子小伙伴，帮银行解决难题</h1>
+<blockquote>
+<p>讲给小学生听的量子算法故事。假设你是小学生，我们用买菜、画画、抓小偷这些生活里的事情，把 QAOA、QCNN、QAE、GBS、QRC、QGAN、QTN、QUBO 八个"量子小伙伴"讲清楚：它们是什么、能干嘛、在银行里怎么帮忙。</p>
+</blockquote>
+<hr />
+<h2 id="quantum">先认识八个 quantum 小伙伴 🧑‍🚀</h2>
+<p>银行每天要做好多好多难题：买哪些股票、算期权值多少钱、抓坏人、猜明天的天气……有八个量子小伙伴，每个都有自己的拿手好戏：</p>
+<table>
+<thead>
+<tr>
+<th>小伙伴</th>
+<th>外号</th>
+<th>拿手好戏</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>QUBO</td>
+<td>打分表先生</td>
+<td>把选择题变成一张打分表</td>
+</tr>
+<tr>
+<td>QAOA</td>
+<td>挑瓜高手</td>
+<td>从一堆选择里挑出最好的</td>
+</tr>
+<tr>
+<td>QAE</td>
+<td>数豆子快手</td>
+<td>飞快地数清楚有多少颗豆子</td>
+</tr>
+<tr>
+<td>GBS</td>
+<td>抓团伙侦探</td>
+<td>一眼看出谁和谁是一伙的</td>
+</tr>
+<tr>
+<td>QCNN</td>
+<td>找不同专家</td>
+<td>一层一层看出图里藏着什么</td>
+</tr>
+<tr>
+<td>QRC</td>
+<td>记性好的水塘</td>
+<td>看波纹就能猜明天的事</td>
+</tr>
+<tr>
+<td>QGAN</td>
+<td>小画家和检阅官</td>
+<td>画出真假难分的假钞来练习</td>
+</tr>
+<tr>
+<td>QTN</td>
+<td>叠衣服达人</td>
+<td>把一大堆东西叠成小小的</td>
+</tr>
+</tbody>
+</table>
+<p>一个一个讲给你听 👇</p>
+<hr />
+<h2 id="1-qubo">1. QUBO 打分表先生：把选择题变成打分表 📋</h2>
+<h3 id="_2">生活中的故事</h3>
+<p>想象你去买零食，货架上有花生、糖果、果汁……你要挑一篮子上电影时吃。可是有规矩：
+- 想好吃的多（开心 +）
+- 想花钱少（心疼 −）
+- 不能拿超过 3 样（拿太多装不下）</p>
+<p>怎么挑？你可以给每种搭配<strong>打分</strong>：好吃的加分，贵的扣分，拿太多再扣分。分最高的那篮子，就是最佳选择！</p>
+<pre><code>  花生 + 糖果 + 果汁 → 好吃 +9，花钱 -3，超量 -0  = 6 分 ✅ 最佳
+  花生 + 糖果 + 果汁 + 薯片 → 好吃 +12，花钱 -5，超量 -100 = -93 分 ❌
+</code></pre>
+<p><strong>QUBO 就是这张打分表</strong>：它把"选还是不选"（选=1，不选=0）写成一道算术题，电脑只要找出<strong>分数最低（或最高）</strong>的那种组合就行。</p>
+<h3 id="_3">在银行里干嘛</h3>
+<p>银行的"买哪些股票"就是超大号的挑零食：收益要高、风险要低、不能全押一个行业。QUBO 把这些要求都写进一张超级打分表，让量子电脑去找最好的那一组。</p>
+<blockquote>
+<p>记住：QUBO 不负责找答案，它负责<strong>把问题写成一张标准的打分表</strong>，让别人来算。</p>
+</blockquote>
+<hr />
+<h2 id="2-qaoa">2. QAOA 挑瓜高手：从一堆瓜里挑出最甜的 🍉</h2>
+<h3 id="_4">生活中的故事</h3>
+<p>你在瓜摊挑西瓜，几十个瓜，想知道哪个最甜。你没法每个都切开尝（切开就卖不出去了）。</p>
+<p>QAOA 高手有个神奇办法：
+1. 它先<strong>抱着所有的瓜一起掂一掂</strong>（量子叠加：同时考虑所有可能）；
+2. 然后念两句咒语轮着来——一句是"甜的瓜往我这边站"（问题咒语），一句是"大家换换位置再比"（混合咒语）；
+3. 重复几轮后，最甜的瓜就<strong>自己浮到最前面</strong>了！</p>
+<pre><code>第0轮：所有瓜乱糟糟站一起  🍉🍉🍉🍉🍉🍉
+第1轮：念咒语 → 甜瓜微微冒头 🍉⭐🍉🍉⭐🍉
+第2轮：再念咒语 → 甜瓜越来越靠前 ⭐🍉🍉⭐🍉🍉
+最后：最甜的瓜排第一！⭐⭐🍉🍉🍉🍉
+</code></pre>
+<p>咒语念得越多轮（专家叫"层数 p"），挑得越准，但花的力气也越多。</p>
+<h3 id="_5">在银行里干嘛</h3>
+<p>挑股票和挑西瓜一模一样：QAOA 帮银行从成百上千只股票里，挑出"又赚钱又稳"的组合。有银行真的用它选出的股票组合，比平均买法表现更好、波动还更小。</p>
+<blockquote>
+<p>QUBO 是打分表，QAOA 是拿着打分表挑瓜的人。它俩是最佳搭档！</p>
+</blockquote>
+<hr />
+<h2 id="3-qae">3. QAE 数豆子快手：不用数完就知道有多少 🫘</h2>
+<h3 id="_6">生活中的故事</h3>
+<p>桌上撒了一大堆红豆和绿豆，你想知道红豆占多少。普通办法是一颗一颗数，数到眼花（要数好多好多次才准）。</p>
+<p>QAE 快手有个魔法：
+1. 它把"红豆的比例"变成<strong>一根钟摆的倾斜角度</strong>（比例越大，摆得越歪）；
+2. 然后它不数豆子，而是<strong>量这个角度</strong>——量几下就能算出比例；
+3. 别人数 10000 次才有的精度，它量 100 次就差不多够啦！</p>
+<pre><code>普通数豆子：数 10000 颗 → 误差缩小 100 倍 😵
+QAE 魔法：  量 100 次   → 误差就缩小 100 倍 ⚡（快多啦！）
+</code></pre>
+<p>这就是大人说的"<strong>二次加速</strong>"——别人干 10000 下的活，它干 100 下。</p>
+<h3 id="_7">在银行里干嘛</h3>
+<p>期权（一种买卖权利）值多少钱？本质是"算一大堆可能结果的平均值"，跟数豆子一样费劲。QAE 帮银行飞快地算出来。华夏银行真的用它算过一个期权，算出来 0.4302，和实际成交价 0.4310 非常接近！</p>
+<blockquote>
+<p>小提醒：这个魔法摆钟很娇气，要非常安静、不摇晃的屋子（大人叫"容错量子电脑"）才能摆得准，现在还在努力造这种屋子呢。</p>
+</blockquote>
+<hr />
+<h2 id="4-gbs">4. GBS 抓团伙侦探：灯光一照，坏人自己现形 🕵️</h2>
+<h3 id="_8">生活中的故事</h3>
+<p>学校操场上有很多同学在聊天，其中有几个坏孩子在偷偷扎堆干坏事。老师想找出这个小团伙，可是人太多，一个个问太慢了。</p>
+<p>GBS 侦探有一盏魔法灯：
+1. 它把"谁和谁关系好"画成一张连线图（关系越近，线越粗）；
+2. 用魔法灯一照，<strong>聊得最热闹、挤得最紧的那一小撮人会自动亮起来</strong>！
+3. 不用一个个问，团伙自己就暴露了。</p>
+<pre><code>  ·   ·        ·
+    ·  ✖✖✖     ·      ✖✖✖ = 挤得紧紧的一小撮
+  ·   ✖✖✖  ·          （魔法灯一照就亮 → 抓！）
+      ✖✖
+    ·      ·
+</code></pre>
+<h3 id="_9">在银行里干嘛</h3>
+<p>坏人的钱来来往往，会留下交易记录。诈骗团伙之间转账特别频繁，就像操场上扎堆的那几个人。GBS 侦探把交易画成连线图，灯光一照，<strong>转账最密集的小团伙自动现形</strong>。有公司用它抓诈骗团伙，准确率超过 99%！</p>
+<blockquote>
+<p>小提醒：GBS 是"专门抓团伙的侦探"，不是什么活都能干，但抓团伙这活它特别在行。</p>
+</blockquote>
+<hr />
+<h2 id="5-qcnn">5. QCNN 找不同专家：拿着放大镜一层层找 🔍</h2>
+<h3 id="_10">生活中的故事</h3>
+<p>玩"找不同"游戏时，两幅看起来一样的图，要找出藏起来的不同点。你的秘诀是：<strong>先看大概，再看局部，最后盯住细节</strong>——一层一层缩小范围。</p>
+<p>QCNN 专家就是这样：
+1. 它拿一个"量子放大镜"先看整张图的大概（第一层）；
+2. 把不重要的地方<strong>折叠起来扔掉</strong>，只留下可疑的小块（这叫"池化"）；
+3. 再拿放大镜看小块，继续扔掉无关细节……
+4. 最后只剩几个关键点，一眼就看出答案。</p>
+<pre><code>整张图 🔍 → 留下一半可疑区 → 再放大镜 🔍 → 只剩几个点 → 找到了！✅
+  大范围         中范围            小范围        出答案
+</code></pre>
+<h3 id="_11">在银行里干嘛</h3>
+<p>银行要看一大堆交易信息，判断"这是不是坏人"。QCNN 一层层看过去，把无关的信息扔掉，抓住最关键的可疑特征。有个信用卡实验里，加了量子专家帮忙后，抓坏人的准头确实提高了——不过漏掉的也稍微多了一点点，得看银行更怕抓错还是更怕漏抓。</p>
+<blockquote>
+<p>小提醒：QCNN 厉害在"层层筛选，参数还不多"，就像经验丰富的找不同高手，不用记太多东西就能找得快。</p>
+</blockquote>
+<hr />
+<h2 id="6-qrc">6. QRC 记性好的水塘：看看波纹猜明天 🌊</h2>
+<h3 id="_12">生活中的故事</h3>
+<p>往水塘里扔一颗石子，水面会泛起一圈圈波纹，而且波纹会慢慢荡漾、记住刚才那颗石子。要是你连续扔好几颗，水塘里留着前面所有石子的"记忆波纹"。</p>
+<p>QRC 就像这样一个<strong>会记事的魔法水塘</strong>：
+1. 把每天的信息（比如股价）当石子扔进去；
+2. 水塘自己荡出复杂的波纹（<strong>量子层不用教，它天生就会荡</strong>）；
+3. 你只要看一眼波纹的样子，就能猜明天大概会怎样。</p>
+<pre><code>今天股价 📈 → 扔进水塘 🌊 → 波纹记住了过去好多天
+                              ↓
+                    看波纹 → 猜明天涨跌 🔮
+</code></pre>
+<p>最妙的是：<strong>水塘不用你教</strong>（不用训练），省了好多功夫！</p>
+<h3 id="_13">在银行里干嘛</h3>
+<p>猜股价、猜汇率涨跌。有人真的在 108 个量子比特的机器上做了试验，用这个"魔法水塘"预测 43 种资产，赚的钱比普通办法多，表现还挺稳。不过科学家很诚实地说：这只是个试验，还没算手续费，不能说就一定比老办法强。</p>
+<blockquote>
+<p>小提醒：QRC 的厉害之处是"水塘不用教、还记性好"，特别适合猜那种跟过去有关的事情。</p>
+</blockquote>
+<hr />
+<h2 id="7-qgan">7. QGAN 小画家和检阅官：画到真假难分 🎨</h2>
+<h3 id="_14">生活中的故事</h3>
+<p>有两个小朋友在玩画画游戏：
+- <strong>小画家</strong>偷偷照着真钞画假钞，想画得越来越像；
+- <strong>检阅官</strong>拿着真钞和假钞对比，努力找出哪张是假的。</p>
+<p>两人天天比赛：小画家画得越来越像，检阅官眼光越来越毒。比到最后，检阅官也分不出真假了——小画家赢啦！这时它画出来的"假钞"就和真的一模一样。</p>
+<pre><code>第1天：假钞歪歪扭扭 → 检阅官一眼看穿 ❌
+第50天：假钞有模有样 → 检阅官皱眉犹豫 🤔
+第100天：假钞以假乱真 → 检阅官也分不出 ✅
+</code></pre>
+<p>量子版的小画家，用的是一支"魔法画笔"（量子电路），能画出更复杂、更逼真的图案。</p>
+<h3 id="_15">在银行里干嘛</h3>
+<p>银行想练习"怎么抓假交易"，可是真实的坏人交易数据又少又保密，不能随便拿来用。怎么办？让小画家画出<strong>很多像真的一样的练习数据</strong>，银行拿这些来练兵、来测试自己的防线，又不用担心泄露真实信息。</p>
+<blockquote>
+<p>小提醒：这游戏两个人得配合好，一个太强或太弱都玩不起来——所以大人说 QGAN "不太好训练"。</p>
+</blockquote>
+<hr />
+<h2 id="8-qtn">8. QTN 叠衣服达人：把一大堆叠成小小的一包 👕</h2>
+<h3 id="_16">生活中的故事</h3>
+<p>你的衣柜塞得满满当当，一件件找太麻烦。叠衣服达人有个绝招：把衣服<strong>一件件叠起来、压紧</strong>，最后变成一个小小的包袱，但你想找哪件还能找得到。</p>
+<pre><code>乱糟糟的衣服：👕👖🧥🧦🎒🧣 ... （一大堆，占满房间）
+         ↓ 叠衣服达人 ✨
+整整齐齐一小包：📦 （小小一包，还找得到每件）
+</code></pre>
+<p>QTN 就是这位达人：把"多到数不清的数字"（比如一个超大人工智能脑袋里的上千亿个数字）想办法压紧，用小得多的空间装下，还不太丢信息。</p>
+<h3 id="_17">在银行里干嘛</h3>
+<p>银行想在自己电脑里装一个聪明的 AI 助手，可是这个 AI 太大了，要 3 张很贵的显卡才跑得动。用 QTN 达人一压——<strong>1 张显卡就够了</strong>，而且聪明劲儿几乎没少！省钱又好用。</p>
+<blockquote>
+<p>小提醒：有的"叠衣服"办法普通电脑也能做，不一定非要量子电脑，所以 QTN 是"现在就能帮忙"的那种。</p>
+</blockquote>
+<hr />
+<h2 id="_18">九个小伙伴大合影 📸</h2>
+<table>
+<thead>
+<tr>
+<th>小伙伴</th>
+<th>记住它的口诀</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>QUBO 打分表先生</td>
+<td>把选择题写成一张打分表</td>
+</tr>
+<tr>
+<td>QAOA 挑瓜高手</td>
+<td>念咒语，让最好的自己浮出来</td>
+</tr>
+<tr>
+<td>QAE 数豆子快手</td>
+<td>量角度代替数豆子，快 100 倍</td>
+</tr>
+<tr>
+<td>GBS 抓团伙侦探</td>
+<td>灯一照，扎堆的坏人自己亮</td>
+</tr>
+<tr>
+<td>QCNN 找不同专家</td>
+<td>放大镜一层层看，扔掉无关细节</td>
+</tr>
+<tr>
+<td>QRC 记性好的水塘</td>
+<td>水塘不用教，看波纹猜明天</td>
+</tr>
+<tr>
+<td>QGAN 小画家和检阅官</td>
+<td>画到检阅官也分不出真假</td>
+</tr>
+<tr>
+<td>QTN 叠衣服达人</td>
+<td>一大堆压紧成小小一包</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="_19">考考你 ✏️</h2>
+<ol>
+<li>把"买哪些股票"写成一张打分表，是哪个小伙伴的活？</li>
+<li>抱着所有的瓜一起掂、念咒语挑最甜的，是谁？</li>
+<li>不数豆子、量钟摆角度就能算比例，快 100 倍的是谁？</li>
+<li>魔法灯一照，扎堆的诈骗团伙自己亮起来，是谁？</li>
+<li>拿着放大镜一层层"找不同"的是谁？</li>
+<li>不用教、看水塘波纹就能猜明天的是谁？</li>
+<li>小画家和检阅官比赛画画的是谁？</li>
+<li>把上千亿个数字压紧成小小一包的是谁？</li>
+</ol>
+<details>
+<summary>👇 点开看答案</summary>
+<ol>
+<li><strong>QUBO 打分表先生</strong>。</li>
+<li><strong>QAOA 挑瓜高手</strong>（两句话咒语轮着念：问题咒语 + 混合咒语）。</li>
+<li><strong>QAE 数豆子快手</strong>（这就是厉害的"二次加速"）。</li>
+<li><strong>GBS 抓团伙侦探</strong>。</li>
+<li><strong>QCNN 找不同专家</strong>（放大镜 + 折叠扔掉无关部分 = 池化）。</li>
+<li><strong>QRC 记性好的水塘</strong>（量子层不用训练，省功夫）。</li>
+<li><strong>QGAN 小画家和检阅官</strong>（画到分不出真假就成功啦）。</li>
+<li><strong>QTN 叠衣服达人</strong>。</li>
+</ol>
+</details>
+<hr />
+<h2 id="_20">最后的大实话 🤫</h2>
+<p>这些量子小伙伴很厉害，但现在还都"年纪小"：量子电脑又小又容易出错。所以大人们现在通常让量子小伙伴<strong>只干最拿手的一小段活</strong>（比如挑瓜、抓团伙），剩下的还是交给普通电脑。这叫"<strong>混合搭档</strong>"——不逞强，配合着来。</p>
+<p>想继续认识 QSVM、QPCA 这两位老朋友？去读《QSVM：请量子来修最宽的马路》和《QPCA：用魔法相机找主角》吧！</p></div>
+</body></html>
